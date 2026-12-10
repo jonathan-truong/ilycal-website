@@ -41,7 +41,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; line-height: 1.04; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(3.1rem, 9.5vw, 7.2rem); }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.9rem); }
 h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
 h3 { font-family: var(--sans); font-weight: 600; margin: 0; }
 p { margin: 0; text-wrap: pretty; }
@@ -452,7 +452,7 @@ p { margin: 0; text-wrap: pretty; }
 .close.in .app-icon { animation: beat 2.6s 1.6s ease-in-out infinite; }
 @keyframes beat { 0%, 30%, 100% { scale: 1; } 10% { scale: 1.07; } 20% { scale: .98; } }
 .close .sub { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--body); margin-top: 18px; }
-.close h2 { font-size: clamp(3rem, 9vw, 6.6rem); }
+.close h2 { font-size: clamp(2.4rem, 6.5vw, 4.8rem); }
 .close .stores { justify-content: center; }
 .close .fine { margin-inline: auto; }
 footer { padding: 28px 0 44px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: .9rem; color: var(--secondary); }
@@ -532,9 +532,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   <main>
     <section class="hero">
       <div>
-        <p class="eyebrow">A shared calendar for families and couples</p>
-        <h1>Who’s got Thursday?</h1>
-        <p class="lede">ilyCal puts school runs, swim lessons, date night and pancakes at Grandma’s on one calendar the whole house can see, with a face next to every plan.</p>
+        <p class="eyebrow">Shared calendar for families &amp; couples</p>
+        <h1>One calendar. No more guessing.</h1>
+        <p class="lede">See who’s doing what, catch clashes early, and share your week without the endless texts.</p>
         <!-- TODO before launch: replace both store spans with links to the live store listings. -->
         <div class="stores">
           <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.900-.8-3.100-.8-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.600-1-2.700-4.100zM14.200 5.800c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.900-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg><span><small>Coming to</small><b>App Store</b></span></span>
@@ -545,7 +545,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
           <span><i></i>Tablets</span>
           <span><i></i>Watches</span>
         </div>
-        <p class="fine">Start on your own without an account. Sign in when you’re ready to share.</p>
+        <p class="fine">No account needed to start. Share when you’re ready.</p>
       </div>
 
       <div class="hero-art">
@@ -562,7 +562,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 <section class="ask" id="why" aria-labelledby="ask-h">
   <div class="wrap reveal">
-    <p class="eyebrow">Why we made it</p>
+    <p class="eyebrow">Sound familiar?</p>
     <h2 id="ask-h">Families run on questions.</h2>
   </div>
   <div class="rows">
@@ -570,7 +570,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
     <div class="row back"><span>Can you take soccer?</span><span>Whose turn is drop-off?</span><span>Did you tell the sitter?</span><span>Is date night still on?</span><span>Wait, that’s this week?</span><span>Who’s bringing the cake?</span><span aria-hidden="true">Can you take soccer?</span><span aria-hidden="true">Whose turn is drop-off?</span><span aria-hidden="true">Did you tell the sitter?</span><span aria-hidden="true">Is date night still on?</span><span aria-hidden="true">Wait, that’s this week?</span><span aria-hidden="true">Who’s bringing the cake?</span></div>
   </div>
   <div class="wrap reveal">
-    <p class="ask-end">Each one is a text, a call or a guess. ilyCal answers them <em>before anyone has to ask.</em></p>
+    <p class="ask-end">Every one is a text, a call, or a guess. ilyCal answers them <em>before anyone asks.</em></p>
   </div>
 </section>
 
@@ -581,11 +581,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   <section class="day reveal">
     <div>
       <div class="date"><b>15</b><span>SUN</span></div>
-      <h2>Type it the way you’d text it.</h2>
+      <h2>Type it like a text.</h2>
       <span class="typed" data-type>Brunch with Sam and Juno Sunday at 11am at Lady Marmalade</span>
-      <p>ilyCal picks out the day, the time, the place and the people, and shows the plan back to you before anything is saved.</p>
-      <p>Here it also noticed that Sam and Juno are due at Grandma’s for pancakes at ten, and offered noon instead.</p>
-      <p class="aside">Your wording is read on your phone. It isn’t sent to an AI service.</p>
+      <p>No wrestling with date pickers. ilyCal pulls out the time, place, and people — and catches clashes before you save, offering noon instead.</p>
+      <p class="aside">Parsed on your device. Never sent to an AI.</p>
     </div>
     <div class="shots">
       <figure class="phone tilt-l">
@@ -600,14 +599,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
     <div>
       <div class="date"><b>16</b><span>MON</span></div>
       <h2>The whole week, before Monday happens.</h2>
-      <p>Each card takes the colour of the person it starts with, so one look tells you it’s a Sam morning or a Nora one. Notes like Pajama day sit on their date without taking up anyone’s time, and trips stretch cleanly across every day they cover.</p>
+      <p>Colour-coded by who’s on deck, so you know instantly if it’s a Sam morning or a Nora one. Notes like Pajama day stay out of the way.</p>
       <div class="views" role="group" aria-label="Choose a calendar view">
         <button type="button" data-view="agenda" aria-pressed="false">Agenda</button>
         <button type="button" data-view="day" aria-pressed="false">Day</button>
         <button type="button" data-view="week" aria-pressed="true">Week</button>
         <button type="button" data-view="month" aria-pressed="false">Month</button>
       </div>
-      <p class="view-note" aria-live="polite">Seven days on one screen, a row for each.</p>
+      <p class="view-note" aria-live="polite">Seven days, one screen.</p>
     </div>
     <div class="shots">
       <figure class="phone tilt-r switcher">
@@ -626,9 +625,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   <section class="day reveal">
     <div>
       <div class="date"><b>21</b><span>SAT</span></div>
-      <h2>Every plan knows who’s coming.</h2>
-      <p>Open Theo’s birthday and it’s all there: when, where, who, and the note about the cake. On a shared calendar, everyone with editing access can change a plan, and Activity keeps track of what changed and who changed it.</p>
-      <p>Set a reminder for yourself. It stays yours.</p>
+      <h2>No more “wait, who’s going?”</h2>
+      <p>Time, place, people, and the note about the cake — all in one spot. Anyone can update a plan, Activity tracks every change, and your reminders stay private.</p>
     </div>
     <div class="shots pair">
       <figure class="phone tilt-l">
@@ -644,9 +642,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
   <section class="everywhere reveal" id="everywhere" aria-labelledby="everywhere-h">
     <div class="everywhere-head">
-      <p class="eyebrow">Everywhere you check</p>
-      <h2 id="everywhere-h">On tablets, foldables, your Home Screen, and your wrist.</h2>
-      <p class="intro">Open ilyCal on a tablet or an unfolded phone for wide, room-to-breathe layouts. Keep upcoming plans and 24-hour Photo Moments on your Home Screen, and glance at the next seven days right on your wrist.</p>
+      <p class="eyebrow">Every screen</p>
+      <h2 id="everywhere-h">Right where you look.</h2>
+      <p class="intro">Wide layouts on tablets and foldables. Upcoming plans and Photo Moments on your Home Screen. The next week on your wrist.</p>
     </div>
 
     <div class="device-stage">
@@ -698,7 +696,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             </div>
           </div>
         </div>
-        <p class="device-caption"><i></i>Tablets · wide two-pane layout with centered floating navigation</p>
+        <p class="device-caption"><i></i>Tablets · two-pane layout</p>
       </div>
 
       <div class="duo-wrap">
@@ -739,7 +737,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
           </div>
         </div>
 
-        <p class="device-caption"><i></i>Foldables · side-by-side schedule &amp; details</p>
+        <p class="device-caption"><i></i>Foldables · schedule &amp; details</p>
       </div>
 
       <div class="watch-col">
@@ -759,7 +757,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             </div>
           </div>
         </div>
-        <p class="device-caption"><i></i>Watches</p>
+        <p class="device-caption"><i></i>Watches · 7-day glance</p>
       </div>
     </div>
   </section>
@@ -773,56 +771,56 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
     <div class="also-head">
       <div>
         <p class="eyebrow">Also inside</p>
-        <h2 id="also-h">Built for the messy parts of a real week.</h2>
+        <h2 id="also-h">Less mental load. Fewer surprises.</h2>
       </div>
-      <p>The coordination tools live in Together, so your calendar stays calm while the hard questions stay one tap away.</p>
+      <p>Built for the parts of a shared week that usually fall through the cracks.</p>
     </div>
     <ul class="features">
       <li>
         <span class="feat-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <h3>Find a time together</h3>
-        <p>Pick who needs to be there and see open windows across everyone’s shared calendars at once.</p>
+        <p>See when everyone is actually free — no more 15-text threads.</p>
       </li>
       <li>
         <span class="feat-icon coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8 2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg></span>
         <h3>Catch clashes early</h3>
-        <p>Spot overlapping plans for the same person over the next seven days before anyone double-books.</p>
+        <p>Spot double-bookings for the same person before the week hits.</p>
       </li>
       <li>
         <span class="feat-icon rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S4 15.2 4 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8 3.1c0 5.6-8 10.9-8 10.9Z"/></svg></span>
         <h3>Photo Moments</h3>
-        <p>Send a quick photo update to your shared calendar for 24 hours across iOS and Android.</p>
+        <p>Drop a 24-hour photo update into the shared calendar — no group chat noise.</p>
       </li>
       <li>
         <span class="feat-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
         <h3>Time zones &amp; repeats</h3>
-        <p>All-day trips stay on their own date in any time zone, with clean single-event or whole-series edits.</p>
+        <p>Trips stay on the right dates anywhere. Edit one day or the whole series.</p>
       </li>
       <li>
         <span class="feat-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
         <h3>Activity &amp; Undo</h3>
-        <p>See who added, moved, or updated a plan, and reverse accidental deletions with a six-second Undo.</p>
+        <p>See who moved what, and undo mistakes in one tap.</p>
       </li>
       <li>
         <span class="feat-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
         <h3>Encrypted backups</h3>
-        <p>Optional account backups are encrypted on your device before upload, using your recovery key.</p>
+        <p>Device-encrypted before upload, unlocked only with your recovery key.</p>
       </li>
     </ul>
   </section>
 
   <section class="keep reveal" id="privacy">
     <h2>Share the plans. Keep the rest.</h2>
-    <p class="intro">Connect the calendars already on your phone, then choose calendar by calendar how much the family sees.</p>
+    <p class="intro">Bring in your work and personal calendars without oversharing. You pick what shows, calendar by calendar.</p>
     <ul class="levels reveal">
-      <li><i class="block none" style="--i:0"></i><b>Only me</b><span>Stays private in ilyCal.</span></li>
-      <li><i class="block busy" style="--i:1"></i><b>Busy</b><span>Shares the block of time. No title, no place, no notes.</span></li>
-      <li><i class="block full" style="--i:2"></i><b>Details</b><span>Shares titles and places. Notes only if you turn them on.</span></li>
+      <li><i class="block none" style="--i:0"></i><b>Only me</b><span>Visible only to you.</span></li>
+      <li><i class="block busy" style="--i:1"></i><b>Busy</b><span>Shows you’re booked. No titles, places, or notes.</span></li>
+      <li><i class="block full" style="--i:2"></i><b>Details</b><span>Shows titles and places. Notes stay off unless you allow them.</span></li>
     </ul>
     <div class="plain">
-      <p><strong>No ads, no tracking.</strong>No advertising or cross-app tracking SDKs. We don’t sell calendar or photo content.</p>
-      <p><strong>Honest about sync.</strong>Shared calendars are encrypted in transit and at rest. Our servers can read them, which is how they reach everyone’s phone.</p>
-      <p><strong>Backups you hold the key to.</strong>Optional account backups are encrypted on your device before upload, across iOS and Android.</p>
+      <p><strong>No ads, no tracking.</strong>Zero ad SDKs. We never sell your plans or photos.</p>
+      <p><strong>Honest about sync.</strong>Encrypted in transit and at rest. Our servers read shared calendars only to sync them.</p>
+      <p><strong>Your key, your backup.</strong>Optional backups are encrypted on your device before upload.</p>
     </div>
     <a class="more" href="privacy/">Read the privacy policy</a>
   </section>
@@ -830,8 +828,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   <section class="plus reveal" id="plus" aria-labelledby="plus-h">
     <div class="plus-head">
       <p class="eyebrow">Simple pricing</p>
-      <h2 id="plus-h">Free on your own. One plan for your whole crew.</h2>
-      <p class="intro">Use ilyCal as your personal calendar without an account or a subscription. When you’re ready to share with your household, one ilyCal Plus plan covers everyone you invite.</p>
+      <h2 id="plus-h">Free for you. One plan covers the whole house.</h2>
+      <p class="intro">No per-person pricing. Use ilyCal free on your own, or cover everyone you invite with one Plus plan.</p>
     </div>
     <div class="tiers">
       <article class="tier">
@@ -842,15 +840,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             <h3>Personal calendar</h3>
           </div>
         </div>
-        <p class="tier-desc">Everything you need to run your own week — no account required.</p>
+        <p class="tier-desc">Run your own week — no account, no trial, no catch.</p>
         <ul>
           <li>Agenda, Day, Week, and Month views</li>
-          <li>On-device natural-language event entry</li>
-          <li>Connect your existing device calendars</li>
-          <li>Home Screen widgets &amp; watch companion app</li>
-          <li>Optional encrypted account backup</li>
+          <li>Natural-language event entry</li>
+          <li>Connected device calendars</li>
+          <li>Home Screen widgets &amp; watch app</li>
+          <li>Optional encrypted backup</li>
         </ul>
-        <p class="tier-foot">Start right away. No credit card, no sign-up wall.</p>
+        <p class="tier-foot">Free forever.</p>
       </article>
 
       <article class="tier featured">
@@ -861,23 +859,23 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             <h3>One plan for your whole crew</h3>
           </div>
         </div>
-        <p class="tier-desc">Create a shared calendar with a 14-day trial. Only one person needs Plus — everyone you invite joins and edits for free.</p>
+        <p class="tier-desc">Start sharing with a 14-day free trial. Only one person pays — everyone else joins and edits free.</p>
         <ul>
-          <li>Live shared sync across phones, tablets, and foldables</li>
-          <li>Everyone you invite joins and edits at no extra cost</li>
-          <li>Find a time together, Clash warnings, and Activity</li>
-          <li>24-hour Photo Moments on phone and Home Screen widgets</li>
-          <li>Per-calendar privacy controls (Only me, Busy, Details)</li>
+          <li>Live sync across phones, tablets, and foldables</li>
+          <li>Everyone you invite joins and edits free</li>
+          <li>Find a time, Clash warnings, and Activity</li>
+          <li>24-hour Photo Moments on phone and widgets</li>
+          <li>Per-calendar privacy (Only me, Busy, Details)</li>
         </ul>
-        <p class="tier-foot">Monthly or annual in the App Store or Google Play. If a trial ends without subscribing, your shared calendar stays readable so you never lose a plan.</p>
+        <p class="tier-foot">Monthly or annual. If a trial ends, your calendar stays readable — you never lose a plan.</p>
       </article>
     </div>
   </section>
 
   <section class="close reveal" id="get">
     <img class="app-icon" src="assets/img/app-icon.png" alt="ilyCal app icon" width="132" height="132">
-    <h2>Thursday’s covered.</h2>
-    <p class="sub">Put everyone on the same page.</p>
+    <h2>The whole week, handled.</h2>
+    <p class="sub">One shared calendar — so nobody has to ask.</p>
     <div class="stores">
       <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.900-.8-3.100-.8-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.600-1-2.700-4.100zM14.200 5.800c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.900-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg><span><small>Coming to</small><b>App Store</b></span></span>
       <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2.600 14 12l-9.500 9.400c-.300-.2-.5-.6-.5-1V3.600c0-.4.2-.8.500-1zm10.600 8.300L6.900 3l10.300 5.800-2.100 2.100zm3.300-1.400 2.600 1.500c.7.400.7 1.600 0 2l-2.600 1.500-2.300-2.500 2.300-2.500zM6.900 21l8.200-7.900 2.100 2.100L6.900 21z"/></svg><span><small>Coming to</small><b>Google Play</b></span></span>
