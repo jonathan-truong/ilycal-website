@@ -29,3 +29,4 @@ sit beside the font files.
 Agenda / Day / Week / Month switcher. Calendar toolbar and bottom navigation chrome across the calendar
 captures were updated to reflect the Calendar toolbar (Activity, Calendar view, Search) and Lists tab.
 `lists.png` and `list-detail.png` showcase the unified Lists view and shared checklist editor.
+`tablet-calendar.png`, `foldable-together.png`, and `watch-agenda.png` showcase the actual tablet two-pane calendar, unfolded Together hub (using the app’s bundled sample Moments photos), and Apple Watch 7-day agenda.

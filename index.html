@@ -145,16 +145,16 @@ p { margin: 0; text-wrap: pretty; }
 .device-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 168px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.08fr) 168px;
   gap: clamp(16px, 2.4vw, 24px);
   align-items: end;
 }
 
-/* Shared hardware frame feel */
+/* Shared hardware frame feel (matching .phone) */
 .device-frame {
   position: relative;
-  border-radius: 28px;
-  padding: 10px;
+  border-radius: 26px;
+  padding: 9px;
   background: #1b1b1b;
   box-shadow: 0 1px 0 #3a3a3a inset, 0 28px 56px -24px rgba(25, 25, 25, .36), 0 8px 18px -10px rgba(25, 25, 25, .24);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
@@ -162,11 +162,11 @@ p { margin: 0; text-wrap: pretty; }
 .device-frame:hover { transform: translateY(-5px); }
 .device-screen {
   position: relative;
-  border-radius: 19px;
+  border-radius: 18px;
   background: var(--paper);
   overflow: hidden;
-  padding: 16px 18px 54px;
 }
+.device-screen img { width: 100%; height: auto; display: block; }
 .device-caption {
   margin-top: 12px;
   font-size: .88rem;
@@ -178,173 +178,19 @@ p { margin: 0; text-wrap: pretty; }
 }
 .device-caption i { width: 6px; height: 6px; border-radius: 999px; background: var(--coral); opacity: .75; }
 
-/* iPad wide two-pane layout */
-.ipad-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.15fr);
-  gap: 18px;
-  align-items: start;
-}
-.ipad-pane-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.ipad-pane-head b { font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
-.ipad-pill {
-  font-size: .7rem; font-weight: 600; color: var(--secondary);
-  background: var(--raised); padding: 4px 9px; border-radius: 999px;
-}
-.mini-cal {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px 2px;
-  text-align: center;
-  font-size: .68rem;
-  color: var(--secondary);
-  padding: 10px 8px;
-  border-radius: 16px;
-  background: var(--raised);
-}
-.mini-cal span { padding: 4px 0; border-radius: 8px; font-variant-numeric: tabular-nums; }
-.mini-cal .dow { font-size: .58rem; font-weight: 600; letter-spacing: .04em; opacity: .7; padding-bottom: 2px; }
-.mini-cal .dim { opacity: .35; }
-.mini-cal .sel { background: var(--coral); color: var(--paper); font-weight: 700; }
-.mini-cal .has { color: var(--ink); font-weight: 600; }
-
-.ipad-agenda { display: grid; gap: 8px; }
-.ipad-row {
-  display: grid;
-  grid-template-columns: 3.5px 1fr auto;
-  gap: 10px;
-  align-items: center;
-  padding: 9px 11px;
-  border-radius: 14px;
-  background: var(--raised);
-}
-.ipad-row .bar-c { width: 3.5px; height: 26px; border-radius: 4px; background: var(--nora); }
-.ipad-row .bar-c.theo { background: var(--theo); }
-.ipad-row .bar-c.sam { background: var(--sam); }
-.ipad-row .bar-c.juno { background: var(--juno); }
-.ipad-row strong { display: block; font-size: .84rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
-.ipad-row small { display: block; font-size: .72rem; color: var(--secondary); line-height: 1.25; margin-top: 2px; }
-.ipad-row .tm { font-size: .74rem; font-weight: 600; color: var(--secondary); white-space: nowrap; }
-
-/* Centered floating nav capsule + circular + button (matches iPad & open Duo) */
-.float-nav {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.nav-capsule {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(250, 250, 248, .94);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 16px -6px rgba(25, 25, 25, .18);
-  font-size: .64rem;
-  font-weight: 600;
-  color: var(--secondary);
-}
-.nav-capsule .on { color: var(--coral); }
-.nav-plus {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  display: grid;
-  place-items: center;
-  font-size: .9rem;
-  font-weight: 600;
-  line-height: 1;
-  box-shadow: 0 6px 14px -4px rgba(25, 25, 25, .28);
-}
-
-/* iPhone Duo open foldable layout */
+/* Open foldable subtle crease right down the gap between panes */
 .duo-wrap { position: relative; }
-.duo-frame { border-radius: 26px; padding: 9px; }
-.duo-screen {
-  border-radius: 18px;
-  padding: 14px 14px 52px;
-  background: var(--paper);
-}
 .duo-screen::after {
   content: "";
   position: absolute;
-  top: 0; bottom: 0; left: 50%;
+  top: 0; bottom: 0; left: 46.2%;
   width: 14px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(25,25,25,0) 0%, rgba(25,25,25,.055) 48%, rgba(255,255,255,.55) 52%, rgba(25,25,25,0) 100%);
+  background: linear-gradient(90deg, rgba(25,25,25,0) 0%, rgba(25,25,25,.045) 48%, rgba(255,255,255,.55) 52%, rgba(25,25,25,0) 100%);
   pointer-events: none;
 }
-.duo-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  align-items: start;
-}
-.duo-col-title {
-  font-size: .82rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.duo-col-title span { font-size: .66rem; font-weight: 600; color: var(--coral); }
-.duo-day-card {
-  padding: 7px 9px;
-  border-radius: 11px;
-  background: var(--raised);
-  border-left: 3px solid var(--nora);
-  margin-bottom: 6px;
-}
-.duo-day-card.sam { border-left-color: var(--sam); }
-.duo-day-card.theo { border-left-color: var(--theo); }
-.duo-day-card strong { display: block; font-size: .74rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
-.duo-day-card small { display: block; font-size: .64rem; color: var(--secondary); margin-top: 2px; }
 
-.duo-detail {
-  padding: 10px 11px;
-  border-radius: 14px;
-  background: var(--raised);
-  display: grid;
-  gap: 7px;
-}
-.duo-detail-tag {
-  display: inline-block;
-  width: max-content;
-  font-size: .62rem;
-  font-weight: 600;
-  color: var(--theo);
-  background: rgba(56, 144, 108, .12);
-  padding: 2px 7px;
-  border-radius: 999px;
-}
-.duo-detail h4 { margin: 0; font-size: .82rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
-.duo-detail p { margin: 0; font-size: .68rem; color: var(--secondary); line-height: 1.35; }
-.duo-avatars { display: flex; gap: 4px; margin-top: 2px; }
-.duo-avatars span {
-  width: 20px; height: 20px; border-radius: 999px;
-  font-size: .58rem; font-weight: 700; color: var(--paper);
-  display: grid; place-items: center;
-}
-.duo-avatars .a1 { background: var(--nora); }
-.duo-avatars .a2 { background: var(--sam); }
-.duo-avatars .a3 { background: var(--juno); }
-.duo-avatars .a4 { background: var(--theo); }
-
-/* Watch card in its own column beside iPad & Duo */
+/* Watch card in its own column beside tablet & foldable */
 .watch-col { display: flex; flex-direction: column; align-items: center; }
 .watch-shell {
   width: 164px;
@@ -357,26 +203,10 @@ p { margin: 0; text-wrap: pretty; }
 .watch-shell:hover { transform: translateY(-5px); }
 .watch-screen {
   border-radius: 25px;
-  background: #0d0d0c;
-  padding: 11px 10px 12px;
-  color: #F5F4F1;
+  background: #000;
+  overflow: hidden;
 }
-.watch-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.watch-top span { font-size: .66rem; font-weight: 600; color: #E26B5D; }
-.watch-top b { font-size: .68rem; font-weight: 600; color: #A3A29D; font-variant-numeric: tabular-nums; }
-.watch-row {
-  padding: 6px 8px;
-  border-radius: 10px;
-  background: #20201E;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.watch-row + .watch-row { margin-top: 5px; }
-.watch-row i { width: 3px; height: 18px; border-radius: 3px; flex: none; background: #5B9FE3; }
-.watch-row i.g { background: #53B389; }
-.watch-row strong { display: block; font-size: .68rem; font-weight: 600; line-height: 1.2; color: #F5F4F1; }
-.watch-row small { display: block; font-size: .6rem; color: #A3A29D; line-height: 1.2; margin-top: 1px; }
+.watch-screen img { width: 100%; height: auto; display: block; }
 
 /* Also inside: scannable feature grid */
 .also { padding: clamp(56px, 8vw, 96px) 0 clamp(24px, 4vw, 48px); }
@@ -494,13 +324,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 }
 @media (max-width: 600px) {
   .features { grid-template-columns: 1fr; }
-  .ipad-grid, .duo-split { grid-template-columns: 1fr; }
-  .duo-screen::after { display: none; }
   .top nav { display: none; }
   .bar { padding-top: 16px; }
   .views { display: flex; justify-content: space-between; } .views button { padding: 0 12px; flex: 1; }
   .store { flex: 1 1 100%; justify-content: center; }
-  .watch-shell { margin: -18px auto 0; }
+  .watch-col { align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -664,112 +492,27 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
     <div class="device-stage">
       <div>
-        <div class="device-frame" aria-label="Preview of ilyCal wide two-pane layout on a tablet">
+        <div class="device-frame">
           <div class="device-screen">
-            <div class="ipad-grid">
-              <div>
-                <div class="ipad-pane-head">
-                  <b>November 2026</b>
-                  <span class="ipad-pill">Everyone</span>
-                </div>
-                <div class="mini-cal" aria-hidden="true">
-                  <span class="dow">S</span><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span>
-                  <span>1</span><span>2</span><span class="has">3</span><span>4</span><span class="has">5</span><span>6</span><span class="has">7</span>
-                  <span>8</span><span class="has">9</span><span class="has">10</span><span>11</span><span class="has">12</span><span>13</span><span class="sel">14</span>
-                  <span class="has">15</span><span class="has">16</span><span class="has">17</span><span class="has">18</span><span class="has">19</span><span class="has">20</span><span class="has">21</span>
-                  <span>22</span><span>23</span><span>24</span><span class="has">25</span><span class="has">26</span><span class="has">27</span><span>28</span>
-                  <span>29</span><span>30</span><span class="dim">1</span><span class="dim">2</span><span class="dim">3</span><span class="dim">4</span><span class="dim">5</span>
-                </div>
-              </div>
-              <div>
-                <div class="ipad-pane-head">
-                  <b>Saturday, Nov 14</b>
-                  <span class="ipad-pill">3 plans</span>
-                </div>
-                <div class="ipad-agenda">
-                  <div class="ipad-row">
-                    <span class="bar-c"></span>
-                    <div><strong>Farmers’ market</strong><small>Wychwood Barns · Nora, Sam</small></div>
-                    <span class="tm">9:00 AM</span>
-                  </div>
-                  <div class="ipad-row">
-                    <span class="bar-c theo"></span>
-                    <div><strong>Soccer</strong><small>Riverside Park · Sam, Theo</small></div>
-                    <span class="tm">11:00 AM</span>
-                  </div>
-                  <div class="ipad-row">
-                    <span class="bar-c sam"></span>
-                    <div><strong>Pizza and a movie</strong><small>Home · Everyone</small></div>
-                    <span class="tm">6:00 PM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="float-nav" aria-hidden="true">
-              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Lists</span><span>Settings</span></div>
-              <div class="nav-plus">+</div>
-            </div>
+            <img loading="lazy" src="assets/img/tablet-calendar.png" width="1312" height="984" alt="ilyCal on iPad in two-pane landscape layout: November 2026 month calendar and calendar toggles on the left; Saturday Nov 14 agenda with Farmers’ market, Soccer, open time divider, and Pizza and a movie on the right, with a floating navigation pill at the bottom.">
           </div>
         </div>
-        <p class="device-caption"><i></i>Tablets · two-pane layout</p>
+        <p class="device-caption"><i></i>Tablets · two-pane calendar</p>
       </div>
 
       <div class="duo-wrap">
-        <div class="device-frame duo-frame" aria-label="Preview of ilyCal unfolded layout on a foldable phone">
+        <div class="device-frame">
           <div class="device-screen duo-screen">
-            <div class="duo-split">
-              <div>
-                <div class="duo-col-title">Sat Nov 21 <span>Today</span></div>
-                <div class="duo-day-card">
-                  <strong>Grandma &amp; Grandpa</strong>
-                  <small>All day</small>
-                </div>
-                <div class="duo-day-card theo">
-                  <strong>Soccer</strong>
-                  <small>11:00 AM · Riverside</small>
-                </div>
-                <div class="duo-day-card sam">
-                  <strong>Theo’s birthday</strong>
-                  <small>2:00 PM · Home</small>
-                </div>
-              </div>
-              <div>
-                <div class="duo-col-title">Plan details</div>
-                <div class="duo-detail">
-                  <span class="duo-detail-tag">2:00 – 4:00 PM</span>
-                  <h4>Theo’s birthday party</h4>
-                  <p>Home · Cake pickup at noon. Six kids, one piñata.</p>
-                  <div class="duo-avatars" aria-hidden="true">
-                    <span class="a1">N</span><span class="a2">S</span><span class="a3">J</span><span class="a4">T</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="float-nav" aria-hidden="true">
-              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Lists</span></div>
-              <div class="nav-plus">+</div>
-            </div>
+            <img loading="lazy" src="assets/img/foldable-together.png" width="1082" height="986" alt="ilyCal open on a foldable showing the two-pane Together hub: Moments photo prints, 4 members, and Up next together on the left; Everyone is free open-hours timeline and Find a time and Spot scheduling clashes tools on the right, with a vertical trailing navigation rail along the right edge.">
           </div>
         </div>
-
-        <p class="device-caption"><i></i>Foldables · schedule &amp; details</p>
+        <p class="device-caption"><i></i>Foldables · two-pane Together</p>
       </div>
 
       <div class="watch-col">
-        <div class="watch-shell" aria-label="Preview of ilyCal on a smartwatch">
+        <div class="watch-shell">
           <div class="watch-screen">
-            <div class="watch-top">
-              <span>Today</span>
-              <b>9:41</b>
-            </div>
-            <div class="watch-row">
-              <i></i>
-              <div><strong>Farmers’ market</strong><small>9:00 AM</small></div>
-            </div>
-            <div class="watch-row">
-              <i class="g"></i>
-              <div><strong>Soccer</strong><small>11:00 AM</small></div>
-            </div>
+            <img loading="lazy" src="assets/img/watch-agenda.png" width="416" height="506" alt="ilyCal on Apple Watch showing Linden Family’s Today agenda with colour-coded cards for Farmers’ market at Wychwood Barns and Soccer at Riverside Park, each with attendee initials.">
           </div>
         </div>
         <p class="device-caption"><i></i>Watches · 7-day glance</p>
