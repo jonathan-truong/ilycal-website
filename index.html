@@ -7,10 +7,10 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ilyCal · One calendar for the people you love</title>
-<meta name="description" content="ilyCal is a shared calendar for families and couples across phones, tablets, foldables and watches. School runs, swim lessons and date night in one place, with a face next to every plan.">
+<meta name="description" content="ilyCal is a shared calendar and lists app for families and couples across phones, tablets, foldables and watches. School runs, swim lessons, grocery lists and date night in one place.">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="ilyCal · One calendar for the people you love">
-<meta property="og:description" content="A shared calendar for families and couples across phones, tablets, foldables and watches.">
+<meta property="og:description" content="A shared calendar and lists app for families and couples across phones, tablets, foldables and watches.">
 <meta property="og:image" content="assets/img/icon-180.png">
 <link rel="icon" href="assets/img/icon-180.png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
@@ -534,7 +534,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       <div>
         <p class="eyebrow">Shared calendar for families &amp; couples</p>
         <h1>One calendar. No more guessing.</h1>
-        <p class="lede">See who’s doing what, catch clashes early, and share your week without the endless texts.</p>
+        <p class="lede">See who’s doing what, keep shared lists together, and catch clashes early — without the endless texts.</p>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/id6837048738" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.900-.8-3.100-.8-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.600-1-2.700-4.100zM14.200 5.800c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.900-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="store" href="https://play.google.com/store/apps/details?id=com.ilycal.android" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2.600 14 12l-9.500 9.400c-.300-.2-.5-.6-.5-1V3.600c0-.4.2-.8.500-1zm10.600 8.300L6.900 3l10.300 5.800-2.100 2.100zm3.300-1.400 2.600 1.500c.7.400.7 1.600 0 2l-2.600 1.500-2.300-2.500 2.300-2.500zM6.900 21l8.200-7.900 2.100 2.100L6.900 21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
@@ -565,7 +565,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   </div>
   <div class="rows">
     <div class="row"><span>Who’s got pickup?</span><span>Did anyone book the dentist?</span><span>Are we free Saturday?</span><span>What time is the recital?</span><span>Is it pajama day?</span><span>When are your parents coming?</span><span aria-hidden="true">Who’s got pickup?</span><span aria-hidden="true">Did anyone book the dentist?</span><span aria-hidden="true">Are we free Saturday?</span><span aria-hidden="true">What time is the recital?</span><span aria-hidden="true">Is it pajama day?</span><span aria-hidden="true">When are your parents coming?</span></div>
-    <div class="row back"><span>Can you take soccer?</span><span>Whose turn is drop-off?</span><span>Did you tell the sitter?</span><span>Is date night still on?</span><span>Wait, that’s this week?</span><span>Who’s bringing the cake?</span><span aria-hidden="true">Can you take soccer?</span><span aria-hidden="true">Whose turn is drop-off?</span><span aria-hidden="true">Did you tell the sitter?</span><span aria-hidden="true">Is date night still on?</span><span aria-hidden="true">Wait, that’s this week?</span><span aria-hidden="true">Who’s bringing the cake?</span></div>
+    <div class="row back"><span>Can you take soccer?</span><span>Who’s got the grocery list?</span><span>Did you tell the sitter?</span><span>Is date night still on?</span><span>Wait, that’s this week?</span><span>Who’s bringing the cake?</span><span aria-hidden="true">Can you take soccer?</span><span aria-hidden="true">Who’s got the grocery list?</span><span aria-hidden="true">Did you tell the sitter?</span><span aria-hidden="true">Is date night still on?</span><span aria-hidden="true">Wait, that’s this week?</span><span aria-hidden="true">Who’s bringing the cake?</span></div>
   </div>
   <div class="wrap reveal">
     <p class="ask-end">Every one is a text, a call, or a guess. ilyCal answers them <em>before anyone asks.</em></p>
@@ -619,7 +619,25 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
   <hr class="dotted">
 
-  <section class="day reveal">
+  <section class="day reveal" id="lists">
+    <div>
+      <div class="date"><b>19</b><span>THU</span></div>
+      <h2>Keep lists together.</h2>
+      <p>Groceries, packing, and birthday prep in one shared page — everyone can add items, attach photos, and check things off. Keep private lists synced across your own devices, too.</p>
+    </div>
+    <div class="shots pair">
+      <figure class="phone tilt-l">
+        <img loading="lazy" src="assets/img/lists.png" width="644" height="1400" alt="Lists screen showing shared and private lists sorted by most recent, including Weekend grocery run, Theo’s birthday prep, Cottage packing list, and Errands and hardware.">
+      </figure>
+      <figure class="phone tilt-r">
+        <img loading="lazy" src="assets/img/list-detail.png" width="644" height="1400" alt="Shared checklist for Weekend grocery run with checked-off items like Sourdough bread and Oat milk alongside unchecked items like Birthday candles and Sparkling water.">
+      </figure>
+    </div>
+  </section>
+
+  <hr class="dotted">
+
+  <section class="day flip reveal">
     <div>
       <div class="date"><b>21</b><span>SAT</span></div>
       <h2>No more “wait, who’s going?”</h2>
@@ -688,7 +706,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
               </div>
             </div>
             <div class="float-nav" aria-hidden="true">
-              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Activity</span><span>Settings</span></div>
+              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Lists</span><span>Settings</span></div>
               <div class="nav-plus">+</div>
             </div>
           </div>
@@ -728,7 +746,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
               </div>
             </div>
             <div class="float-nav" aria-hidden="true">
-              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Activity</span></div>
+              <div class="nav-capsule"><span class="on">Calendar</span><span>Together</span><span>Lists</span></div>
               <div class="nav-plus">+</div>
             </div>
           </div>
@@ -841,6 +859,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
         <ul>
           <li>Agenda, Day, Week, and Month views</li>
           <li>Natural-language event entry</li>
+          <li>Personal checklists on your device</li>
           <li>Connected device calendars</li>
           <li>Home Screen widgets &amp; watch app</li>
           <li>Optional encrypted backup</li>
@@ -859,6 +878,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
         <p class="tier-desc">Start sharing with a 14-day free trial. Only one person pays — everyone else joins and edits free.</p>
         <ul>
           <li>Live sync across phones, tablets, and foldables</li>
+          <li>Shared checklists &amp; synced private lists</li>
           <li>Everyone you invite joins and edits free</li>
           <li>Find a time, Clash warnings, and Activity</li>
           <li>24-hour Photo Moments on phone and widgets</li>

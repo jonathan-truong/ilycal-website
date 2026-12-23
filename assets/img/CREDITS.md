@@ -26,4 +26,6 @@ bundled with the app (`native/Resources/Fonts/`), both under the SIL Open Font L
 sit beside the font files.
 
 `view-agenda.png` and `view-day.png` are further captures from the same build and calendar, used by the
-Agenda / Day / Week / Month switcher.
+Agenda / Day / Week / Month switcher. Calendar toolbar and bottom navigation chrome across the calendar
+captures were updated to reflect the Calendar toolbar (Activity, Calendar view, Search) and Lists tab.
+`lists.png` and `list-detail.png` showcase the unified Lists view and shared checklist editor.
