@@ -32,6 +32,8 @@
   --nora: #3B7FC4; --sam: #C55058; --juno: #805DCA; --theo: #38906C;
   --serif: "Hedvig Letters Serif", "Iowan Old Style", Georgia, serif;
   --sans: Figtree, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --gutter: clamp(20px, 5vw, 56px);
 }
 * { box-sizing: border-box; }
@@ -90,8 +92,239 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Phones: real simulator captures, lightly framed */
 .phone { position: relative; z-index: 1; margin: 0; width: clamp(236px, 68vw, 318px); border-radius: 46px; padding: 9px; background: #1b1b1b; box-shadow: 0 1px 0 #3a3a3a inset, 0 30px 60px -22px rgba(25, 25, 25, .38), 0 8px 18px -10px rgba(25, 25, 25, .3); }
-.phone img { border-radius: 38px; width: 100%; height: auto; aspect-ratio: 1206 / 2622; background: var(--paper); }
+.phone > img, .phone .flip-card img { border-radius: 38px; width: 100%; height: auto; aspect-ratio: 1206 / 2622; background: var(--paper); }
 .tilt-l { rotate: -2.2deg; } .tilt-r { rotate: 2deg; }
+
+/* Live animated hero calendar (falls back to agenda-week.png without JS) */
+.hero-cal { display: none; }
+.js .hero-fallback { display: none; }
+.js .hero-cal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1206 / 2622;
+  border-radius: 38px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hc-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4.1cqw 6.8cqw 0 12.2cqw;
+  flex: none;
+}
+.hc-clock { font-size: 4.2cqw; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+.hc-sys { display: inline-flex; align-items: center; gap: 1.6cqw; height: 3.4cqw; }
+.hc-sys svg { height: 100%; width: auto; display: block; }
+.hc-notice {
+  position: absolute;
+  top: 8.4cqw;
+  left: 50%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 1.8cqw 3.5cqw;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 2.9cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgba(25, 25, 25, .36);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -150%) scale(.96);
+  transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+.hc-notice i { width: 1.7cqw; height: 1.7cqw; border-radius: 999px; background: var(--heart); flex: none; }
+.hc-notice.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.hc-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5.2cqw;
+  padding: 8.6cqw 6.4cqw 1.2cqw;
+  flex: none;
+}
+.hc-tools svg { width: 5.2cqw; height: 5.2cqw; color: var(--ink); display: block; }
+.hc-month {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  padding: 0 6.4cqw 3.4cqw;
+  flex: none;
+}
+.hc-month b { font-size: 8.4cqw; font-weight: 600; letter-spacing: -.022em; line-height: 1.08; }
+.hc-month svg { width: 4.3cqw; height: 4.3cqw; color: var(--ink); margin-top: .5cqw; }
+.hc-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 5.4cqw 3.2cqw;
+  flex: none;
+}
+.hc-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 7);
+  border-radius: 4.2cqw;
+  background: var(--raised);
+  transform: translateX(500%);
+  transition: transform 340ms var(--ease-in-out);
+  pointer-events: none;
+}
+.hc-day {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 3.4cqw 0 2.6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: inherit;
+  color: inherit;
+  border-radius: 4.2cqw;
+}
+.hc-day[data-day] { cursor: pointer; }
+.hc-day b { font-size: 5.8cqw; font-weight: 600; line-height: 1.1; color: rgba(114, 114, 110, .72); transition: color 200ms ease; }
+.hc-day span { font-size: 2.5cqw; font-weight: 600; letter-spacing: .04em; color: var(--secondary); margin-top: .8cqw; transition: color 200ms ease; }
+.hc-day[aria-selected="true"] b { color: var(--ink); }
+.hc-day[aria-selected="true"] span { color: var(--coral); }
+.hc-day.today::before {
+  content: "";
+  position: absolute;
+  top: 1.4cqw;
+  left: 50%;
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 999px;
+  background: var(--coral);
+  transform: translateX(-50%);
+}
+.hc-body { position: relative; flex: 1; overflow: hidden; }
+.hc-track {
+  position: relative;
+  padding: 2cqw 6.4cqw 26cqw;
+  transform: translateY(0);
+  transition: transform 460ms var(--ease-out);
+  will-change: transform;
+}
+.hc-group, .hc-after-row {
+  display: grid;
+  grid-template-columns: 11.4cqw minmax(0, 1fr);
+  gap: 3cqw;
+  align-items: start;
+}
+.hc-group { margin-bottom: 5.2cqw; }
+.hc-group.hc-sat-top { margin-bottom: 0; }
+.hc-date { text-align: center; padding-top: .2cqw; }
+.hc-date b { display: block; font-size: 6.4cqw; font-weight: 500; line-height: 1.05; color: var(--coral); font-variant-numeric: tabular-nums; }
+.hc-date span { display: block; font-size: 2.6cqw; font-weight: 600; letter-spacing: .05em; color: var(--coral); margin-top: .4cqw; }
+.hc-ev { padding-bottom: 4.8cqw; }
+.hc-ev-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.hc-ev-title { display: inline-flex; align-items: center; gap: 1.4cqw; font-size: 4.4cqw; font-weight: 500; line-height: 1.24; color: var(--ink); min-width: 0; }
+.hc-ev-title svg { width: 3.1cqw; height: 3.1cqw; color: var(--violet); flex: none; }
+.hc-ev time { font-size: 3.9cqw; color: var(--secondary); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
+.hc-loc { display: flex; align-items: center; gap: 1.4cqw; margin-top: 1.2cqw; font-size: 3.6cqw; line-height: 1.25; color: var(--secondary); }
+.hc-loc svg { width: 3.2cqw; height: 3.2cqw; color: var(--blue); flex: none; }
+.hc-av { margin-top: 2cqw; height: 6.4cqw; width: auto; display: block; }
+/* Live synced event inserted using GPU transform/opacity only (zero height reflow) */
+.hc-added {
+  height: 25.8cqw;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translateY(-3cqw) scale(.96);
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out), transform 380ms var(--ease-out);
+}
+.hc-added-card {
+  padding: 2cqw 2.4cqw 2.4cqw;
+  margin: -1.6cqw -2.4cqw 0;
+  border-radius: 3.4cqw;
+  background-color: transparent;
+  transition: background-color 900ms ease;
+}
+.hc-after {
+  transform: translateY(-25.8cqw);
+  transition: transform 420ms var(--ease-out);
+  will-change: transform;
+}
+.hc-after .hc-after-row { margin-bottom: 5.2cqw; }
+.hero-cal.synced .hc-after { transform: translateY(0); }
+.hero-cal.synced .hc-added { opacity: 1; transform: translateY(0) scale(1); transition-delay: 75ms, 75ms; }
+.hero-cal.flash .hc-added-card { background-color: rgba(186, 76, 62, .085); }
+.hc-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22cqw;
+  background: linear-gradient(to top, var(--paper) 60%, rgba(250, 250, 248, 0));
+  z-index: 4;
+  pointer-events: none;
+}
+.hc-nav {
+  position: absolute;
+  left: 4.2cqw;
+  right: 4.2cqw;
+  bottom: 4.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  z-index: 5;
+  pointer-events: none;
+}
+.hc-capsule {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 1.3cqw;
+  border-radius: 999px;
+  background: rgba(250, 250, 248, .95);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px -8px rgba(25, 25, 25, .14);
+}
+.hc-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8cqw;
+  padding: 2.2cqw 0;
+  border-radius: 999px;
+  color: var(--secondary);
+}
+.hc-tab.on { background: var(--surface); color: var(--ink); }
+.hc-tab svg { width: 5cqw; height: 5cqw; display: block; }
+.hc-tab span { font-size: 2.55cqw; font-weight: 500; line-height: 1; }
+.hc-fab {
+  width: 14.5cqw;
+  height: 14.5cqw;
+  flex: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -6px rgba(25, 25, 25, .28);
+}
+.hc-fab svg { width: 6cqw; height: 6cqw; display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-art .phone:hover { rotate: 0deg; }
+  .hc-day[data-day]:hover b { color: var(--ink); }
+}
 
 /* The problem: the questions a household asks all week */
 .ask { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); overflow: hidden; }
@@ -289,23 +522,23 @@ footer { padding: 28px 0 44px; display: flex; flex-wrap: wrap; gap: 10px 28px; j
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 /* Motion. Everything is visible without JavaScript; .js is set before first paint. */
-.heartgrid i { transition: scale .5s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; transition-delay: calc(var(--d, 0) * 1ms); }
-.js .heartgrid:not(.in) i { scale: .2; opacity: 0; }
+.heartgrid i { transition: scale .46s var(--ease-out), opacity .32s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
+.js .heartgrid:not(.in) i { scale: .86; opacity: 0; }
 .heartgrid i.today { animation: today 2.4s 1.8s ease-in-out infinite; }
 @keyframes today { 50% { box-shadow: inset 0 0 0 3px var(--heart), 0 0 0 7px rgba(240, 68, 45, .16); } }
-.hero-art .phone { animation: float 7s ease-in-out infinite; }
-@keyframes float { 50% { translate: 0 -12px; } }
-.js .hero h1, .js .hero .eyebrow, .js .hero .lede, .js .hero .stores, .js .hero .platforms, .js .hero .fine { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
-.js .hero h1 { animation-delay: .08s; } .js .hero .lede { animation-delay: .18s; } .js .hero .stores { animation-delay: .28s; } .js .hero .platforms { animation-delay: .34s; } .js .hero .fine { animation-delay: .4s; }
-@keyframes rise { from { opacity: 0; translate: 0 26px; } }
-.js .reveal { opacity: 0; translate: 0 34px; transition: opacity .8s ease, translate .9s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
+.js .hero h1, .js .hero .eyebrow, .js .hero .lede, .js .hero .stores, .js .hero .platforms, .js .hero .fine { animation: rise .75s var(--ease-out) both; }
+.js .hero h1 { animation-delay: .06s; } .js .hero .lede { animation-delay: .14s; } .js .hero .stores { animation-delay: .22s; } .js .hero .platforms { animation-delay: .28s; } .js .hero .fine { animation-delay: .32s; }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.js .reveal { opacity: 0; translate: 0 34px; transition: opacity .8s ease, translate .9s var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
 .js .reveal.in { opacity: 1; translate: 0 0; }
 .js .date b { display: inline-block; transition: scale .6s cubic-bezier(.3, 1.7, .5, 1) .15s; }
 .js .reveal:not(.in) .date b { scale: .4; }
-.js .levels .block { transform-origin: left; transition: scale .7s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 160ms + 200ms); }
+.js .levels .block { transform-origin: left; transition: scale .7s var(--ease-out) calc(var(--i, 0) * 160ms + 200ms); }
 .js .levels:not(.in) .block { scale: 0 1; }
-.phone { transition: rotate .5s ease, translate .5s ease; }
-.shots .phone:hover { rotate: 0deg; translate: 0 -8px; }
+.phone { transition: rotate .34s var(--ease-out), translate .34s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .shots .phone:hover { rotate: 0deg; translate: 0 -8px; }
+}
 
 @media (max-width: 980px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -377,7 +610,138 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       <div class="hero-art">
         <div class="heartgrid" aria-hidden="true"></div>
         <figure class="phone tilt-r">
-          <img src="assets/img/agenda-week.png" width="644" height="1400" alt="ilyCal on iPhone showing the Linden family’s agenda for Saturday November 14: Farmers’ market at 9, Soccer at 11 and Pizza and a movie at 6, each with profile photos of who is going.">
+          <img class="hero-fallback" src="assets/img/agenda-week.png" width="644" height="1400" alt="ilyCal on iPhone showing the Linden family’s agenda for Saturday November 14: Farmers’ market at 9, Soccer at 11 and Pizza and a movie at 6, each with profile photos of who is going.">
+          <div class="hero-cal" role="region" aria-label="Interactive preview of ilyCal on iPhone showing the Linden family’s November agenda">
+            <div class="hc-status" aria-hidden="true">
+              <span class="hc-clock">9:41</span>
+              <span class="hc-sys">
+                <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7.5" width="3" height="4.5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 9.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.1-1.9a4.5 4.5 0 0 1 6.2 0 .9.9 0 0 1-1.2 1.3 2.7 2.7 0 0 0-3.8 0 .9.9 0 0 1-1.2-1.3Zm-2.7-2.7a8.3 8.3 0 0 1 11.6 0 .9.9 0 0 1-1.3 1.3 6.5 6.5 0 0 0-9 0 .9.9 0 0 1-1.3-1.3ZM.2 2a11.7 11.7 0 0 1 15.6 0 .9.9 0 1 1-1.2 1.3 9.9 9.9 0 0 0-13.2 0A.9.9 0 0 1 .2 2Z"/></svg>
+                <svg viewBox="0 0 27 12"><rect x=".75" y=".75" width="22.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/><rect x="2.2" y="2.2" width="19.6" height="7.6" rx="1.8" fill="#34C759"/><path d="M24.6 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor" fill-opacity=".4"/></svg>
+              </span>
+            </div>
+
+            <div class="hc-notice" aria-live="polite"><i></i><span>Sam added “Ice cream walk”</span></div>
+
+            <div class="hc-tools" aria-hidden="true">
+              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M236,137A108.13,108.13,0,1,1,119,20,12,12,0,0,1,121,44,84.12,84.12,0,1,0,212,135,12,12,0,1,1,236,137ZM116,76v52a12,12,0,0,0,12,12h52a12,12,0,0,0,0-24H140V76a12,12,0,0,0-24,0Zm92,20a16,16,0,1,0-16-16A16,16,0,0,0,208,96ZM176,64a16,16,0,1,0-16-16A16,16,0,0,0,176,64Z"/></svg>
+              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>
+              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg>
+            </div>
+
+            <div class="hc-month" aria-hidden="true">
+              <b>November</b>
+              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+            </div>
+
+            <div class="hc-strip" role="tablist" aria-label="Week of November 9">
+              <div class="hc-pill" aria-hidden="true"></div>
+              <span class="hc-day" aria-hidden="true"><b>9</b><span>MON</span></span>
+              <span class="hc-day" aria-hidden="true"><b>10</b><span>TUE</span></span>
+              <span class="hc-day" aria-hidden="true"><b>11</b><span>WED</span></span>
+              <span class="hc-day" aria-hidden="true"><b>12</b><span>THU</span></span>
+              <button type="button" class="hc-day" role="tab" data-day="13" data-col="4" aria-selected="false" aria-label="Friday November 13"><b>13</b><span>FRI</span></button>
+              <button type="button" class="hc-day today" role="tab" data-day="14" data-col="5" aria-selected="true" aria-label="Saturday November 14, today"><b>14</b><span>SAT</span></button>
+              <button type="button" class="hc-day" role="tab" data-day="15" data-col="6" aria-selected="false" aria-label="Sunday November 15"><b>15</b><span>SUN</span></button>
+            </div>
+
+            <div class="hc-body">
+              <div class="hc-track">
+                <div class="hc-group" data-group="13">
+                  <div class="hc-date"><b>13</b><span>FRI</span></div>
+                  <div>
+                    <div class="hc-ev">
+                      <div class="hc-ev-top"><span class="hc-ev-title">Parent-teacher night</span><time>4:30 PM</time></div>
+                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Oakwood Elementary</div>
+                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
+                    </div>
+                    <div class="hc-ev">
+                      <div class="hc-ev-top"><span class="hc-ev-title">Date night</span><time>7:30 PM</time></div>
+                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Osteria Giulia</div>
+                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hc-group hc-sat-top" data-group="14">
+                  <div class="hc-date"><b>14</b><span>SAT</span></div>
+                  <div>
+                    <div class="hc-ev">
+                      <div class="hc-ev-top"><span class="hc-ev-title">Farmers’ market</span><time>9:00 AM</time></div>
+                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Wychwood Barns</div>
+                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
+                    </div>
+                    <div class="hc-ev">
+                      <div class="hc-ev-top"><span class="hc-ev-title">Soccer<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>11:00 AM</time></div>
+                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Riverside Park</div>
+                      <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                    </div>
+                    <div class="hc-ev hc-added">
+                      <div class="hc-added-card">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Ice cream walk</span><time>3:30 PM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Bang Bang Ice Cream</div>
+                        <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hc-after">
+                  <div class="hc-after-row">
+                    <span></span>
+                    <div class="hc-ev">
+                      <div class="hc-ev-top"><span class="hc-ev-title">Pizza and a movie</span><time>6:00 PM</time></div>
+                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Home</div>
+                      <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                    </div>
+                  </div>
+
+                  <div class="hc-group" data-group="15">
+                    <div class="hc-date"><b>15</b><span>SUN</span></div>
+                    <div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Pancakes at Grandma’s</span><time>10:00 AM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Grandma’s house</div>
+                        <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                      </div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Brunch</span><time>12:00 PM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Lady Marmalade</div>
+                        <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hc-group" data-group="16">
+                    <div class="hc-date"><b>16</b><span>MON</span></div>
+                    <div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">School drop-off<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>8:15 AM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Oakwood Elementary</div>
+                        <img class="hc-av" src="assets/img/avatars-sjt.png" width="98" height="41" alt="">
+                      </div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Swim lesson</span><time>4:00 PM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Community Pool</div>
+                        <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="hc-fade" aria-hidden="true"></div>
+            </div>
+
+            <div class="hc-nav" aria-hidden="true">
+              <div class="hc-capsule">
+                <span class="hc-tab on"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm60-80v56a12,12,0,0,1-24,0V143.32a12,12,0,0,1-9.37-22l16-8A12,12,0,0,1,112,124Zm61.49,33.88L163.9,168H168a12,12,0,0,1,0,24H136a12,12,0,0,1-8.71-20.25L155.45,142a4,4,0,0,0,.55-2,4,4,0,0,0-7.47-2,12,12,0,0,1-20.78-12A28,28,0,0,1,180,140a27.77,27.77,0,0,1-5.64,16.86A10.63,10.63,0,0,1,173.49,157.88Z"/></svg><span>Calendar</span></span>
+                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg><span>Together</span></span>
+                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></svg><span>Lists</span></span>
+                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm113.86-49.57A12,12,0,0,0,236,98.34L208.21,82.49l-.11-31.31a12,12,0,0,0-4.25-9.12,116,116,0,0,0-38-21.41,12,12,0,0,0-9.68.89L128,37.27,99.83,21.53a12,12,0,0,0-9.7-.9,116.06,116.06,0,0,0-38,21.47,12,12,0,0,0-4.24,9.1l-.14,31.34L20,98.35a12,12,0,0,0-5.85,8.11,110.7,110.7,0,0,0,0,43.11A12,12,0,0,0,20,157.66l27.82,15.85.11,31.31a12,12,0,0,0,4.25,9.12,116,116,0,0,0,38,21.41,12,12,0,0,0,9.68-.89L128,218.73l28.14,15.74a12,12,0,0,0,9.7.9,116.06,116.06,0,0,0,38-21.47,12,12,0,0,0,4.24-9.1l.14-31.34,27.81-15.81a12,12,0,0,0,5.85-8.11A110.7,110.7,0,0,0,241.86,106.43Zm-22.63,33.18-26.88,15.28a11.94,11.94,0,0,0-4.55,4.59c-.54,1-1.11,1.93-1.7,2.88a12,12,0,0,0-1.83,6.31L184.13,199a91.83,91.83,0,0,1-21.07,11.87l-27.15-15.19a12,12,0,0,0-5.86-1.53h-.29c-1.14,0-2.3,0-3.44,0a12.08,12.08,0,0,0-6.14,1.51L93,210.82A92.27,92.27,0,0,1,71.88,199l-.11-30.24a12,12,0,0,0-1.83-6.32c-.58-.94-1.16-1.91-1.7-2.88A11.92,11.92,0,0,0,63.7,155L36.8,139.63a86.53,86.53,0,0,1,0-23.24l26.88-15.28a12,12,0,0,0,4.55-4.58c.54-1,1.11-1.94,1.7-2.89a12,12,0,0,0,1.83-6.31L71.87,57A91.83,91.83,0,0,1,92.94,45.17l27.15,15.19a11.92,11.92,0,0,0,6.15,1.52c1.14,0,2.3,0,3.44,0a12.08,12.08,0,0,0,6.14-1.51L163,45.18A92.27,92.27,0,0,1,184.12,57l.11,30.24a12,12,0,0,0,1.83,6.32c.58.94,1.16,1.91,1.7,2.88A11.92,11.92,0,0,0,192.3,101l26.9,15.33A86.53,86.53,0,0,1,219.23,139.61Z"/></svg><span>Settings</span></span>
+              </div>
+              <span class="hc-fab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></span>
+            </div>
+          </div>
         </figure>
       </div>
     </section>

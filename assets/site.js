@@ -29,6 +29,146 @@
   document.querySelectorAll(".reveal").forEach(function (el) { seen.observe(el); });
   requestAnimationFrame(function () { document.querySelector(".hero .heartgrid").classList.add("in"); });
 
+  // Live animated hero calendar: syncs in a shared plan, glides across days, and responds to clicks.
+  var heroCal = document.querySelector(".hero-cal");
+  if (heroCal) {
+    var track = heroCal.querySelector(".hc-track");
+    var pill = heroCal.querySelector(".hc-pill");
+    var notice = heroCal.querySelector(".hc-notice");
+    var added = heroCal.querySelector(".hc-added");
+    var dayButtons = Array.prototype.slice.call(heroCal.querySelectorAll(".hc-day[data-day]"));
+    var currentDay = "14";
+    var synced = false;
+    var paused = false;
+    var userPinned = false;
+    var timers = [];
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+    }
+
+    function offsetInTrack(el) {
+      var top = 0, cur = el;
+      while (cur && cur !== track) { top += cur.offsetTop; cur = cur.offsetParent; }
+      return top;
+    }
+
+    function scrollToDay(day, instant) {
+      var group = heroCal.querySelector('[data-group="' + day + '"]');
+      if (!group) return;
+      var pad = parseFloat(getComputedStyle(track).paddingTop) || 0;
+      var y = Math.max(0, offsetInTrack(group) - pad);
+      // Account for .hc-after upward shift when synced event is still hidden
+      if (!synced && group.closest(".hc-after") && added) {
+        y = Math.max(0, y - added.offsetHeight);
+      }
+      if (instant) {
+        track.style.transition = "none";
+        track.style.transform = "translateY(" + (-y) + "px)";
+        void track.offsetWidth;
+        track.style.transition = "";
+      } else {
+        track.style.transform = "translateY(" + (-y) + "px)";
+      }
+    }
+
+    function selectDay(day, instant) {
+      currentDay = String(day);
+      dayButtons.forEach(function (btn) {
+        var on = btn.dataset.day === currentDay;
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) {
+          var col = Number(btn.dataset.col || 5);
+          if (instant) {
+            pill.style.transition = "none";
+            pill.style.transform = "translateX(" + (col * 100) + "%)";
+            void pill.offsetWidth;
+            pill.style.transition = "";
+          } else {
+            pill.style.transform = "translateX(" + (col * 100) + "%)";
+          }
+        }
+      });
+      scrollToDay(currentDay, instant);
+    }
+
+    function setSynced(on, withNotice) {
+      synced = on;
+      heroCal.classList.toggle("synced", on);
+      if (on && withNotice) {
+        heroCal.classList.add("flash");
+        notice.classList.add("show");
+        timers.push(setTimeout(function () { heroCal.classList.remove("flash"); }, 1100));
+        timers.push(setTimeout(function () { notice.classList.remove("show"); }, 2300));
+      } else {
+        heroCal.classList.remove("flash");
+        notice.classList.remove("show");
+      }
+      if (currentDay === "15") scrollToDay("15", false);
+    }
+
+    // Position cleanly on Saturday Nov 14 immediately on first paint (zero jump)
+    selectDay("14", true);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { scrollToDay(currentDay, true); });
+    }
+    window.addEventListener("resize", function () { scrollToDay(currentDay, true); });
+
+    function runCycle(firstRun) {
+      if (still || paused || userPinned) return;
+      clearTimers();
+      var startDelay = firstRun ? 1900 : 1200;
+      timers.push(setTimeout(function () {
+        if (paused || userPinned) return;
+        selectDay("14", false);
+        setSynced(true, true);
+      }, startDelay));
+      timers.push(setTimeout(function () {
+        if (paused || userPinned) return;
+        selectDay("15", false);
+      }, startDelay + 3400));
+      timers.push(setTimeout(function () {
+        if (paused || userPinned) return;
+        selectDay("13", false);
+      }, startDelay + 6800));
+      timers.push(setTimeout(function () {
+        if (paused || userPinned) return;
+        // Reset synced state cleanly while scrolled away on Friday before gliding back to Saturday
+        setSynced(false, false);
+        selectDay("14", false);
+      }, startDelay + 10000));
+      timers.push(setTimeout(function () {
+        runCycle(false);
+      }, startDelay + 11400));
+    }
+
+    if (!still) {
+      runCycle(true);
+      heroCal.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        paused = true;
+        clearTimers();
+        notice.classList.remove("show");
+      });
+      heroCal.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
+        paused = false;
+        userPinned = false;
+        runCycle(false);
+      });
+    }
+
+    dayButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        userPinned = true;
+        clearTimers();
+        notice.classList.remove("show");
+        selectDay(btn.dataset.day, still);
+      });
+    });
+  }
+
   // Agenda / Day / Week / Month: the phone flips to the real capture of that view.
   var notes = {
     agenda: "What’s next, with a face on every plan.",
