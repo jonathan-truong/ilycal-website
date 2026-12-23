@@ -34,6 +34,7 @@
   --sans: Figtree, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --gutter: clamp(20px, 5vw, 56px);
 }
 * { box-sizing: border-box; }
@@ -123,35 +124,32 @@ p { margin: 0; text-wrap: pretty; }
 .hc-clock { font-size: 4.2cqw; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
 .hc-sys { display: inline-flex; align-items: center; gap: 1.6cqw; height: 3.4cqw; }
 .hc-sys svg { height: 100%; width: auto; display: block; }
-.hc-notice {
-  position: absolute;
-  top: 8.4cqw;
-  left: 50%;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: 1.8cqw;
-  padding: 1.8cqw 3.5cqw;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 2.9cqw;
-  font-weight: 500;
-  line-height: 1.1;
-  white-space: nowrap;
-  box-shadow: 0 10px 24px -8px rgba(25, 25, 25, .36);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -150%) scale(.96);
-  transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
+.hc-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transform-origin: center top;
+  transition: transform 380ms var(--ease-drawer);
+  will-change: transform;
 }
-.hc-notice i { width: 1.7cqw; height: 1.7cqw; border-radius: 999px; background: var(--heart); flex: none; }
-.hc-notice.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.hero-cal.sheet-open .hc-main { transform: scale(.965); }
+.hc-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: rgba(25, 25, 25, .2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms var(--ease-drawer);
+}
+.hero-cal.sheet-open .hc-scrim { opacity: 1; }
 .hc-tools {
   display: flex;
   justify-content: flex-end;
   gap: 5.2cqw;
-  padding: 8.6cqw 6.4cqw 1.2cqw;
+  padding: 6.4cqw 6.4cqw 1.2cqw;
   flex: none;
 }
 .hc-tools svg { width: 5.2cqw; height: 5.2cqw; color: var(--ink); display: block; }
@@ -310,6 +308,10 @@ p { margin: 0; text-wrap: pretty; }
 .hc-tab svg { width: 5cqw; height: 5cqw; display: block; }
 .hc-tab span { font-size: 2.55cqw; font-weight: 500; line-height: 1; }
 .hc-fab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  padding: 0;
   width: 14.5cqw;
   height: 14.5cqw;
   flex: none;
@@ -318,12 +320,268 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--paper);
   display: grid;
   place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
   box-shadow: 0 8px 18px -6px rgba(25, 25, 25, .28);
+  transition: transform 150ms var(--ease-out);
 }
 .hc-fab svg { width: 6cqw; height: 6cqw; display: block; }
+.hc-fab.pressed { transform: scale(.88); }
+
+/* Subtle tactile tap pulse anchored to the active control */
+.hc-tap-ring {
+  position: absolute;
+  inset: -1.8cqw;
+  border-radius: inherit;
+  border: 1.8px solid var(--coral);
+  background: rgba(186, 76, 62, .14);
+  opacity: 0;
+  transform: scale(.82);
+  pointer-events: none;
+}
+.hc-tap-ring.pop { animation: tapRing 420ms var(--ease-out) both; }
+@keyframes tapRing {
+  0% { opacity: 0; transform: scale(.82); }
+  35% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+/* Native Add Event sheet (matches EventEditor.swift) */
+.hc-sheet {
+  position: absolute;
+  inset: 10.4cqw 0 0 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: 8.4cqw 8.4cqw 0 0;
+  box-shadow: 0 -10px 30px rgba(25, 25, 25, .16);
+  overflow: hidden;
+  transform: translateY(103%);
+  transition: transform 380ms var(--ease-drawer);
+  will-change: transform;
+}
+.hero-cal.sheet-open .hc-sheet { transform: translateY(0); }
+.hs-grab {
+  width: 11cqw;
+  height: 1.3cqw;
+  border-radius: 999px;
+  background: rgba(25, 25, 25, .18);
+  margin: 2.5cqw auto 1.6cqw;
+  flex: none;
+}
+.hs-viewport { position: relative; flex: 1; overflow: hidden; }
+.hs-content {
+  padding: 2cqw 6cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqw;
+  transform: translateY(0);
+  transition: transform 400ms var(--ease-out);
+  will-change: transform;
+}
+.hero-cal.sheet-expanded .hs-content { transform: translateY(-33.5cqw); }
+.hs-input {
+  min-height: 15.2cqw;
+  font-size: 6.2cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  color: var(--ink);
+  word-break: break-word;
+}
+.hs-placeholder { color: rgba(114, 114, 110, .55); }
+.hs-caret {
+  display: inline-block;
+  width: .65cqw;
+  height: 6.4cqw;
+  margin-left: .4cqw;
+  vertical-align: -1cqw;
+  border-radius: 1px;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+.hs-caret.off { opacity: 0; animation: none; }
+.hs-dest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3.2cqw 4.4cqw;
+  border-radius: 5cqw;
+  background: var(--raised);
+}
+.hs-dest-top { display: flex; align-items: center; gap: 1.8cqw; font-size: 3.6cqw; font-weight: 500; color: var(--ink); line-height: 1.2; }
+.hs-dest-top svg { width: 3.8cqw; height: 3.8cqw; color: var(--coral); flex: none; }
+.hs-dest-sub { font-size: 3cqw; color: var(--secondary); margin-top: 1cqw; line-height: 1.2; }
+.hs-dest > svg { width: 3.2cqw; height: 3.2cqw; color: var(--secondary); flex: none; }
+.hs-card {
+  border-radius: 6cqw;
+  padding: 4.2cqw;
+  background: linear-gradient(135deg, var(--raised), rgba(46, 142, 184, .055));
+  border: .5px solid rgba(46, 142, 184, .12);
+}
+.hs-card-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+  border-radius: 4cqw;
+  transition: transform 140ms var(--ease-out);
+}
+.hs-card-head.pressed { transform: scale(.98); }
+.hs-badge {
+  width: 13.4cqw;
+  height: 15.2cqw;
+  flex: none;
+  border-radius: 3.8cqw;
+  background: rgba(186, 76, 62, .085);
+  color: var(--coral);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.hs-badge span { font-size: 2.5cqw; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.hs-badge b { font-size: 6.4cqw; font-weight: 600; margin-top: .5cqw; font-variant-numeric: tabular-nums; }
+.hs-head-meta { flex: 1; min-width: 0; }
+.hs-title { font-size: 4.9cqw; font-weight: 600; color: var(--ink); line-height: 1.2; transition: opacity 180ms ease; }
+.hs-sub { font-size: 3.3cqw; color: var(--secondary); margin-top: .9cqw; line-height: 1.2; }
+.hs-chev { width: 3.4cqw; height: 3.4cqw; color: var(--secondary); flex: none; transition: transform 300ms var(--ease-out); }
+.hero-cal.sheet-expanded .hs-chev { transform: rotate(180deg); }
+.hs-card-body { position: relative; margin-top: 3.6cqw; min-height: 92cqw; }
+.hs-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqw;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.hero-cal.sheet-expanded .hs-summary { opacity: 0; transform: translateY(-2cqw); pointer-events: none; }
+.hs-row { display: flex; align-items: center; gap: 2.6cqw; font-size: 3.7cqw; color: var(--ink); line-height: 1.25; }
+.hs-row svg { width: 4cqw; height: 4cqw; color: var(--blue); flex: none; }
+.hs-row.hs-time-row { font-weight: 500; }
+.hs-sum-loc { opacity: 0; transform: translateY(1.5cqw); transition: opacity 240ms var(--ease-out), transform 260ms var(--ease-out); }
+.hero-cal.sheet-parsed .hs-sum-loc { opacity: 1; transform: translateY(0); }
+.hs-line { height: 1px; background: var(--line); }
+.hs-people-sum { display: flex; align-items: center; gap: 2.6cqw; font-size: 3.6cqw; color: var(--ink); }
+.hs-people-sum img { height: 6.4cqw; width: auto; display: block; }
+.hs-details {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  opacity: 0;
+  transform: translateY(-2.4cqw);
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out), transform 340ms var(--ease-out);
+}
+.hero-cal.sheet-expanded .hs-details { opacity: 1; transform: translateY(0); transition-delay: 80ms; }
+.hs-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 1.5cqw 0;
+  font-size: 3.6cqw;
+  color: var(--ink);
+}
+.hs-chips { display: flex; align-items: center; gap: 1.4cqw; }
+.hs-chip {
+  position: relative;
+  padding: 1.4cqw 2.4cqw;
+  border-radius: 2.2cqw;
+  background: var(--surface);
+  font-size: 3.3cqw;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: transform 160ms var(--ease-out), background-color 220ms ease, color 220ms ease;
+}
+.hs-chip.active { background: rgba(186, 76, 62, .14); color: var(--coral); transform: scale(1.05); }
+.hs-sec-label { font-size: 3cqw; font-weight: 600; color: var(--secondary); margin-top: 1.2cqw; }
+.hs-member {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  padding: 1.5cqw 1.6cqw;
+  margin: 0 -1.6cqw;
+  border-radius: 3cqw;
+  font-size: 3.6cqw;
+  color: var(--ink);
+  transition: background-color 220ms ease;
+}
+.hs-member.tapped { background-color: rgba(25, 25, 25, .05); }
+.hs-m-av {
+  width: 6.4cqw;
+  height: 6.4cqw;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 2.9cqw;
+  font-weight: 700;
+  color: var(--paper);
+  flex: none;
+}
+.hs-m-av.nora { background: var(--nora); }
+.hs-m-av.sam { background: var(--sam); }
+.hs-m-av.juno { background: var(--juno); }
+.hs-m-av.theo { background: var(--theo); }
+.hs-m-name { flex: 1; font-weight: 500; }
+.hs-chk { width: 4.8cqw; height: 4.8cqw; position: relative; flex: none; }
+.hs-chk svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 180ms ease, transform 220ms var(--ease-out); }
+.hs-chk .chk-off { color: #CBCBC5; opacity: 1; }
+.hs-chk .chk-on { color: var(--ink); opacity: 0; transform: scale(.86); }
+.hs-member.checked .chk-off { opacity: 0; }
+.hs-member.checked .chk-on { opacity: 1; transform: scale(1); }
+.hs-loc-box {
+  margin-top: 2cqw;
+  padding: 2.6cqw 3.2cqw;
+  border-radius: 3.4cqw;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 3.5cqw;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.hs-discard {
+  text-align: center;
+  font-size: 3.6cqw;
+  font-weight: 500;
+  color: var(--secondary);
+  padding: 2cqw 0;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.hero-cal.sheet-expanded .hs-discard { opacity: 1; transition-delay: 100ms; }
+.hs-actions {
+  padding: 2.4cqw 6cqw 5cqw;
+  background: var(--paper);
+  flex: none;
+}
+.hs-save {
+  position: relative;
+  width: 100%;
+  padding: 3.4cqw 0;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--secondary);
+  text-align: center;
+  font-size: 4cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  transition: background-color 220ms ease, color 220ms ease, transform 140ms var(--ease-out);
+}
+.hs-save.ready { background: var(--ink); color: var(--paper); }
+.hs-save.pressed { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) {
   .hero-art .phone:hover { rotate: 0deg; }
   .hc-day[data-day]:hover b { color: var(--ink); }
+  .hc-fab:hover { transform: scale(1.05); }
 }
 
 /* The problem: the questions a household asks all week */
@@ -621,125 +879,180 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
               </span>
             </div>
 
-            <div class="hc-notice" aria-live="polite"><i></i><span>Sam added “Ice cream walk”</span></div>
+            <div class="hc-main">
+              <div class="hc-tools" aria-hidden="true">
+                <svg viewBox="0 0 256 256" fill="currentColor"><path d="M236,137A108.13,108.13,0,1,1,119,20,12,12,0,0,1,121,44,84.12,84.12,0,1,0,212,135,12,12,0,1,1,236,137ZM116,76v52a12,12,0,0,0,12,12h52a12,12,0,0,0,0-24H140V76a12,12,0,0,0-24,0Zm92,20a16,16,0,1,0-16-16A16,16,0,0,0,208,96ZM176,64a16,16,0,1,0-16-16A16,16,0,0,0,176,64Z"/></svg>
+                <svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>
+                <svg viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg>
+              </div>
 
-            <div class="hc-tools" aria-hidden="true">
-              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M236,137A108.13,108.13,0,1,1,119,20,12,12,0,0,1,121,44,84.12,84.12,0,1,0,212,135,12,12,0,1,1,236,137ZM116,76v52a12,12,0,0,0,12,12h52a12,12,0,0,0,0-24H140V76a12,12,0,0,0-24,0Zm92,20a16,16,0,1,0-16-16A16,16,0,0,0,208,96ZM176,64a16,16,0,1,0-16-16A16,16,0,0,0,176,64Z"/></svg>
-              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>
-              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg>
-            </div>
+              <div class="hc-month" aria-hidden="true">
+                <b>November</b>
+                <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+              </div>
 
-            <div class="hc-month" aria-hidden="true">
-              <b>November</b>
-              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
-            </div>
+              <div class="hc-strip" role="tablist" aria-label="Week of November 9">
+                <div class="hc-pill" aria-hidden="true"></div>
+                <span class="hc-day" aria-hidden="true"><b>9</b><span>MON</span></span>
+                <span class="hc-day" aria-hidden="true"><b>10</b><span>TUE</span></span>
+                <span class="hc-day" aria-hidden="true"><b>11</b><span>WED</span></span>
+                <span class="hc-day" aria-hidden="true"><b>12</b><span>THU</span></span>
+                <button type="button" class="hc-day" role="tab" data-day="13" data-col="4" aria-selected="false" aria-label="Friday November 13"><b>13</b><span>FRI</span></button>
+                <button type="button" class="hc-day today" role="tab" data-day="14" data-col="5" aria-selected="true" aria-label="Saturday November 14, today"><b>14</b><span>SAT</span></button>
+                <button type="button" class="hc-day" role="tab" data-day="15" data-col="6" aria-selected="false" aria-label="Sunday November 15"><b>15</b><span>SUN</span></button>
+              </div>
 
-            <div class="hc-strip" role="tablist" aria-label="Week of November 9">
-              <div class="hc-pill" aria-hidden="true"></div>
-              <span class="hc-day" aria-hidden="true"><b>9</b><span>MON</span></span>
-              <span class="hc-day" aria-hidden="true"><b>10</b><span>TUE</span></span>
-              <span class="hc-day" aria-hidden="true"><b>11</b><span>WED</span></span>
-              <span class="hc-day" aria-hidden="true"><b>12</b><span>THU</span></span>
-              <button type="button" class="hc-day" role="tab" data-day="13" data-col="4" aria-selected="false" aria-label="Friday November 13"><b>13</b><span>FRI</span></button>
-              <button type="button" class="hc-day today" role="tab" data-day="14" data-col="5" aria-selected="true" aria-label="Saturday November 14, today"><b>14</b><span>SAT</span></button>
-              <button type="button" class="hc-day" role="tab" data-day="15" data-col="6" aria-selected="false" aria-label="Sunday November 15"><b>15</b><span>SUN</span></button>
-            </div>
-
-            <div class="hc-body">
-              <div class="hc-track">
-                <div class="hc-group" data-group="13">
-                  <div class="hc-date"><b>13</b><span>FRI</span></div>
-                  <div>
-                    <div class="hc-ev">
-                      <div class="hc-ev-top"><span class="hc-ev-title">Parent-teacher night</span><time>4:30 PM</time></div>
-                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Oakwood Elementary</div>
-                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
-                    </div>
-                    <div class="hc-ev">
-                      <div class="hc-ev-top"><span class="hc-ev-title">Date night</span><time>7:30 PM</time></div>
-                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Osteria Giulia</div>
-                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="hc-group hc-sat-top" data-group="14">
-                  <div class="hc-date"><b>14</b><span>SAT</span></div>
-                  <div>
-                    <div class="hc-ev">
-                      <div class="hc-ev-top"><span class="hc-ev-title">Farmers’ market</span><time>9:00 AM</time></div>
-                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Wychwood Barns</div>
-                      <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
-                    </div>
-                    <div class="hc-ev">
-                      <div class="hc-ev-top"><span class="hc-ev-title">Soccer<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>11:00 AM</time></div>
-                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Riverside Park</div>
-                      <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
-                    </div>
-                    <div class="hc-ev hc-added">
-                      <div class="hc-added-card">
-                        <div class="hc-ev-top"><span class="hc-ev-title">Ice cream walk</span><time>3:30 PM</time></div>
-                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Bang Bang Ice Cream</div>
-                        <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="hc-after">
-                  <div class="hc-after-row">
-                    <span></span>
-                    <div class="hc-ev">
-                      <div class="hc-ev-top"><span class="hc-ev-title">Pizza and a movie</span><time>6:00 PM</time></div>
-                      <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Home</div>
-                      <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
-                    </div>
-                  </div>
-
-                  <div class="hc-group" data-group="15">
-                    <div class="hc-date"><b>15</b><span>SUN</span></div>
+              <div class="hc-body">
+                <div class="hc-track">
+                  <div class="hc-group" data-group="13">
+                    <div class="hc-date"><b>13</b><span>FRI</span></div>
                     <div>
                       <div class="hc-ev">
-                        <div class="hc-ev-top"><span class="hc-ev-title">Pancakes at Grandma’s</span><time>10:00 AM</time></div>
-                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Grandma’s house</div>
-                        <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
-                      </div>
-                      <div class="hc-ev">
-                        <div class="hc-ev-top"><span class="hc-ev-title">Brunch</span><time>12:00 PM</time></div>
-                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Lady Marmalade</div>
-                        <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="hc-group" data-group="16">
-                    <div class="hc-date"><b>16</b><span>MON</span></div>
-                    <div>
-                      <div class="hc-ev">
-                        <div class="hc-ev-top"><span class="hc-ev-title">School drop-off<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>8:15 AM</time></div>
+                        <div class="hc-ev-top"><span class="hc-ev-title">Parent-teacher night</span><time>4:30 PM</time></div>
                         <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Oakwood Elementary</div>
-                        <img class="hc-av" src="assets/img/avatars-sjt.png" width="98" height="41" alt="">
+                        <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
                       </div>
                       <div class="hc-ev">
-                        <div class="hc-ev-top"><span class="hc-ev-title">Swim lesson</span><time>4:00 PM</time></div>
-                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Community Pool</div>
+                        <div class="hc-ev-top"><span class="hc-ev-title">Date night</span><time>7:30 PM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Osteria Giulia</div>
+                        <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hc-group hc-sat-top" data-group="14">
+                    <div class="hc-date"><b>14</b><span>SAT</span></div>
+                    <div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Farmers’ market</span><time>9:00 AM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Wychwood Barns</div>
+                        <img class="hc-av" src="assets/img/avatars-ns.png" width="69" height="40" alt="">
+                      </div>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Soccer<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>11:00 AM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Riverside Park</div>
                         <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                      </div>
+                      <div class="hc-ev hc-added">
+                        <div class="hc-added-card">
+                          <div class="hc-ev-top"><span class="hc-ev-title">Ice cream walk</span><time>3:30 PM</time></div>
+                          <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Bang Bang Ice Cream</div>
+                          <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hc-after">
+                    <div class="hc-after-row">
+                      <span></span>
+                      <div class="hc-ev">
+                        <div class="hc-ev-top"><span class="hc-ev-title">Pizza and a movie</span><time>6:00 PM</time></div>
+                        <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Home</div>
+                        <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                      </div>
+                    </div>
+
+                    <div class="hc-group" data-group="15">
+                      <div class="hc-date"><b>15</b><span>SUN</span></div>
+                      <div>
+                        <div class="hc-ev">
+                          <div class="hc-ev-top"><span class="hc-ev-title">Pancakes at Grandma’s</span><time>10:00 AM</time></div>
+                          <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Grandma’s house</div>
+                          <img class="hc-av" src="assets/img/avatars-all.png" width="127" height="41" alt="">
+                        </div>
+                        <div class="hc-ev">
+                          <div class="hc-ev-top"><span class="hc-ev-title">Brunch</span><time>12:00 PM</time></div>
+                          <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Lady Marmalade</div>
+                          <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="hc-group" data-group="16">
+                      <div class="hc-date"><b>16</b><span>MON</span></div>
+                      <div>
+                        <div class="hc-ev">
+                          <div class="hc-ev-top"><span class="hc-ev-title">School drop-off<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></svg></span><time>8:15 AM</time></div>
+                          <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Oakwood Elementary</div>
+                          <img class="hc-av" src="assets/img/avatars-sjt.png" width="98" height="41" alt="">
+                        </div>
+                        <div class="hc-ev">
+                          <div class="hc-ev-top"><span class="hc-ev-title">Swim lesson</span><time>4:00 PM</time></div>
+                          <div class="hc-loc"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Community Pool</div>
+                          <img class="hc-av" src="assets/img/avatars-js.png" width="69" height="40" alt="">
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
+                <div class="hc-fade" aria-hidden="true"></div>
               </div>
-              <div class="hc-fade" aria-hidden="true"></div>
+
+              <div class="hc-nav" aria-hidden="true">
+                <div class="hc-capsule">
+                  <span class="hc-tab on"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm60-80v56a12,12,0,0,1-24,0V143.32a12,12,0,0,1-9.37-22l16-8A12,12,0,0,1,112,124Zm61.49,33.88L163.9,168H168a12,12,0,0,1,0,24H136a12,12,0,0,1-8.71-20.25L155.45,142a4,4,0,0,0,.55-2,4,4,0,0,0-7.47-2,12,12,0,0,1-20.78-12A28,28,0,0,1,180,140a27.77,27.77,0,0,1-5.64,16.86A10.63,10.63,0,0,1,173.49,157.88Z"/></svg><span>Calendar</span></span>
+                  <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg><span>Together</span></span>
+                  <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></svg><span>Lists</span></span>
+                  <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm113.86-49.57A12,12,0,0,0,236,98.34L208.21,82.49l-.11-31.31a12,12,0,0,0-4.25-9.12,116,116,0,0,0-38-21.41,12,12,0,0,0-9.68.89L128,37.27,99.83,21.53a12,12,0,0,0-9.7-.9,116.06,116.06,0,0,0-38,21.47,12,12,0,0,0-4.24,9.1l-.14,31.34L20,98.35a12,12,0,0,0-5.85,8.11,110.7,110.7,0,0,0,0,43.11A12,12,0,0,0,20,157.66l27.82,15.85.11,31.31a12,12,0,0,0,4.25,9.12,116,116,0,0,0,38,21.41,12,12,0,0,0,9.68-.89L128,218.73l28.14,15.74a12,12,0,0,0,9.7.9,116.06,116.06,0,0,0,38-21.47,12,12,0,0,0,4.24-9.1l.14-31.34,27.81-15.81a12,12,0,0,0,5.85-8.11A110.7,110.7,0,0,0,241.86,106.43Zm-22.63,33.18-26.88,15.28a11.94,11.94,0,0,0-4.55,4.59c-.54,1-1.11,1.93-1.7,2.88a12,12,0,0,0-1.83,6.31L184.13,199a91.83,91.83,0,0,1-21.07,11.87l-27.15-15.19a12,12,0,0,0-5.86-1.53h-.29c-1.14,0-2.3,0-3.44,0a12.08,12.08,0,0,0-6.14,1.51L93,210.82A92.27,92.27,0,0,1,71.88,199l-.11-30.24a12,12,0,0,0-1.83-6.32c-.58-.94-1.16-1.91-1.7-2.88A11.92,11.92,0,0,0,63.7,155L36.8,139.63a86.53,86.53,0,0,1,0-23.24l26.88-15.28a12,12,0,0,0,4.55-4.58c.54-1,1.11-1.94,1.7-2.89a12,12,0,0,0,1.83-6.31L71.87,57A91.83,91.83,0,0,1,92.94,45.17l27.15,15.19a11.92,11.92,0,0,0,6.15,1.52c1.14,0,2.3,0,3.44,0a12.08,12.08,0,0,0,6.14-1.51L163,45.18A92.27,92.27,0,0,1,184.12,57l.11,30.24a12,12,0,0,0,1.83,6.32c.58.94,1.16,1.91,1.7,2.88A11.92,11.92,0,0,0,192.3,101l26.9,15.33A86.53,86.53,0,0,1,219.23,139.61Z"/></svg><span>Settings</span></span>
+                </div>
+                <button type="button" class="hc-fab" aria-label="Replay add event demo"><span class="hc-tap-ring" aria-hidden="true"></span><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button>
+              </div>
             </div>
 
-            <div class="hc-nav" aria-hidden="true">
-              <div class="hc-capsule">
-                <span class="hc-tab on"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm60-80v56a12,12,0,0,1-24,0V143.32a12,12,0,0,1-9.37-22l16-8A12,12,0,0,1,112,124Zm61.49,33.88L163.9,168H168a12,12,0,0,1,0,24H136a12,12,0,0,1-8.71-20.25L155.45,142a4,4,0,0,0,.55-2,4,4,0,0,0-7.47-2,12,12,0,0,1-20.78-12A28,28,0,0,1,180,140a27.77,27.77,0,0,1-5.64,16.86A10.63,10.63,0,0,1,173.49,157.88Z"/></svg><span>Calendar</span></span>
-                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg><span>Together</span></span>
-                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></svg><span>Lists</span></span>
-                <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm113.86-49.57A12,12,0,0,0,236,98.34L208.21,82.49l-.11-31.31a12,12,0,0,0-4.25-9.12,116,116,0,0,0-38-21.41,12,12,0,0,0-9.68.89L128,37.27,99.83,21.53a12,12,0,0,0-9.7-.9,116.06,116.06,0,0,0-38,21.47,12,12,0,0,0-4.24,9.1l-.14,31.34L20,98.35a12,12,0,0,0-5.85,8.11,110.7,110.7,0,0,0,0,43.11A12,12,0,0,0,20,157.66l27.82,15.85.11,31.31a12,12,0,0,0,4.25,9.12,116,116,0,0,0,38,21.41,12,12,0,0,0,9.68-.89L128,218.73l28.14,15.74a12,12,0,0,0,9.7.9,116.06,116.06,0,0,0,38-21.47,12,12,0,0,0,4.24-9.1l.14-31.34,27.81-15.81a12,12,0,0,0,5.85-8.11A110.7,110.7,0,0,0,241.86,106.43Zm-22.63,33.18-26.88,15.28a11.94,11.94,0,0,0-4.55,4.59c-.54,1-1.11,1.93-1.7,2.88a12,12,0,0,0-1.83,6.31L184.13,199a91.83,91.83,0,0,1-21.07,11.87l-27.15-15.19a12,12,0,0,0-5.86-1.53h-.29c-1.14,0-2.3,0-3.44,0a12.08,12.08,0,0,0-6.14,1.51L93,210.82A92.27,92.27,0,0,1,71.88,199l-.11-30.24a12,12,0,0,0-1.83-6.32c-.58-.94-1.16-1.91-1.7-2.88A11.92,11.92,0,0,0,63.7,155L36.8,139.63a86.53,86.53,0,0,1,0-23.24l26.88-15.28a12,12,0,0,0,4.55-4.58c.54-1,1.11-1.94,1.7-2.89a12,12,0,0,0,1.83-6.31L71.87,57A91.83,91.83,0,0,1,92.94,45.17l27.15,15.19a11.92,11.92,0,0,0,6.15,1.52c1.14,0,2.3,0,3.44,0a12.08,12.08,0,0,0,6.14-1.51L163,45.18A92.27,92.27,0,0,1,184.12,57l.11,30.24a12,12,0,0,0,1.83,6.32c.58.94,1.16,1.91,1.7,2.88A11.92,11.92,0,0,0,192.3,101l26.9,15.33A86.53,86.53,0,0,1,219.23,139.61Z"/></svg><span>Settings</span></span>
+            <div class="hc-scrim" aria-hidden="true"></div>
+
+            <div class="hc-sheet" aria-hidden="true">
+              <div class="hs-grab"></div>
+              <div class="hs-viewport">
+                <div class="hs-content">
+                  <div class="hs-input"><span class="hs-placeholder">What’s the plan?</span><span class="hs-typed"></span><span class="hs-caret"></span></div>
+                  <div class="hs-dest">
+                    <div>
+                      <div class="hs-dest-top"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg>Linden Family</div>
+                      <div class="hs-dest-sub">Everyone can view &amp; edit</div>
+                    </div>
+                    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+                  </div>
+
+                  <div class="hs-card">
+                    <div class="hs-card-head">
+                      <span class="hc-tap-ring"></span>
+                      <div class="hs-badge"><span>NOV</span><b>14</b></div>
+                      <div class="hs-head-meta">
+                        <div class="hs-title">Your event</div>
+                        <div class="hs-sub">Saturday, Nov 14, 2026</div>
+                      </div>
+                      <svg class="hs-chev" viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+                    </div>
+
+                    <div class="hs-card-body">
+                      <div class="hs-summary">
+                        <div class="hs-row hs-time-row"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z"/></svg><span class="hs-sum-time">2:00 PM – 3:00 PM</span></div>
+                        <div class="hs-row hs-sum-loc"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></svg>Bang Bang Ice Cream</div>
+                        <div class="hs-line"></div>
+                        <div class="hs-people-sum"><img src="assets/img/avatars-ns.png" width="69" height="40" alt=""><span>Nora, Sam</span></div>
+                      </div>
+
+                      <div class="hs-details">
+                        <div class="hs-field"><span>Starts</span><div class="hs-chips"><span class="hs-chip">Nov 14</span><span class="hs-chip hs-time-start"><span class="hc-tap-ring"></span><b>3:00 PM</b></span></div></div>
+                        <div class="hs-field"><span>Ends</span><div class="hs-chips"><span class="hs-chip">Nov 14</span><span class="hs-chip hs-time-end"><b>4:00 PM</b></span></div></div>
+                        <div class="hs-line"></div>
+                        <div class="hs-sec-label">Who’s coming?</div>
+                        <div class="hs-member checked" data-m="nora"><span class="hs-m-av nora">N</span><span class="hs-m-name">Nora</span><span class="hs-chk"><svg class="chk-off" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Z"/></svg><svg class="chk-on" viewBox="0 0 256 256"><circle cx="128" cy="128" r="108" fill="currentColor"/><path d="M172 96l-56 56-28-28" fill="none" stroke="#FAFAF8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                        <div class="hs-member checked" data-m="sam"><span class="hs-m-av sam">S</span><span class="hs-m-name">Sam</span><span class="hs-chk"><svg class="chk-off" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Z"/></svg><svg class="chk-on" viewBox="0 0 256 256"><circle cx="128" cy="128" r="108" fill="currentColor"/><path d="M172 96l-56 56-28-28" fill="none" stroke="#FAFAF8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                        <div class="hs-member" data-m="juno"><span class="hs-m-av juno">J</span><span class="hs-m-name">Juno</span><span class="hs-chk"><svg class="chk-off" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Z"/></svg><svg class="chk-on" viewBox="0 0 256 256"><circle cx="128" cy="128" r="108" fill="currentColor"/><path d="M172 96l-56 56-28-28" fill="none" stroke="#FAFAF8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                        <div class="hs-member" data-m="theo"><span class="hs-m-av theo">T</span><span class="hs-m-name">Theo</span><span class="hs-chk"><svg class="chk-off" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Z"/></svg><svg class="chk-on" viewBox="0 0 256 256"><circle cx="128" cy="128" r="108" fill="currentColor"/><path d="M172 96l-56 56-28-28" fill="none" stroke="#FAFAF8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                        <div class="hs-loc-box">Bang Bang Ice Cream</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hs-discard">Discard draft</div>
+                </div>
               </div>
-              <span class="hc-fab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></span>
+              <div class="hs-actions">
+                <div class="hs-save"><span class="hc-tap-ring"></span>Add event</div>
+              </div>
             </div>
           </div>
         </figure>

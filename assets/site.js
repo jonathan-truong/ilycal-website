@@ -29,23 +29,52 @@
   document.querySelectorAll(".reveal").forEach(function (el) { seen.observe(el); });
   requestAnimationFrame(function () { document.querySelector(".hero .heartgrid").classList.add("in"); });
 
-  // Live animated hero calendar: syncs in a shared plan, glides across days, and responds to clicks.
+  // Live animated hero calendar:
+  // Original screen -> tap + -> Add Event sheet -> type -> expand details -> adjust -> save -> back with new event added.
   var heroCal = document.querySelector(".hero-cal");
   if (heroCal) {
     var track = heroCal.querySelector(".hc-track");
     var pill = heroCal.querySelector(".hc-pill");
-    var notice = heroCal.querySelector(".hc-notice");
     var added = heroCal.querySelector(".hc-added");
+    var fab = heroCal.querySelector(".hc-fab");
     var dayButtons = Array.prototype.slice.call(heroCal.querySelectorAll(".hc-day[data-day]"));
+
+    var placeholder = heroCal.querySelector(".hs-placeholder");
+    var typedEl = heroCal.querySelector(".hs-typed");
+    var caretEl = heroCal.querySelector(".hs-caret");
+    var cardHead = heroCal.querySelector(".hs-card-head");
+    var cardTitle = heroCal.querySelector(".hs-title");
+    var sumTime = heroCal.querySelector(".hs-sum-time");
+    var startChip = heroCal.querySelector(".hs-time-start");
+    var startVal = startChip.querySelector("b");
+    var endVal = heroCal.querySelector(".hs-time-end b");
+    var junoRow = heroCal.querySelector('.hs-member[data-m="juno"]');
+    var theoRow = heroCal.querySelector('.hs-member[data-m="theo"]');
+    var saveBtn = heroCal.querySelector(".hs-save");
+
+    var sentence = "Ice cream walk at 3pm at Bang Bang";
     var currentDay = "14";
     var synced = false;
-    var paused = false;
     var userPinned = false;
     var timers = [];
+
+    function schedule(ms, fn) {
+      var id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
 
     function clearTimers() {
       timers.forEach(clearTimeout);
       timers.length = 0;
+    }
+
+    function pulseTap(el) {
+      var ring = el && el.querySelector(".hc-tap-ring");
+      if (!ring) return;
+      ring.classList.remove("pop");
+      void ring.offsetWidth;
+      ring.classList.add("pop");
     }
 
     function offsetInTrack(el) {
@@ -59,7 +88,6 @@
       if (!group) return;
       var pad = parseFloat(getComputedStyle(track).paddingTop) || 0;
       var y = Math.max(0, offsetInTrack(group) - pad);
-      // Account for .hc-after upward shift when synced event is still hidden
       if (!synced && group.closest(".hc-after") && added) {
         y = Math.max(0, y - added.offsetHeight);
       }
@@ -93,77 +121,159 @@
       scrollToDay(currentDay, instant);
     }
 
-    function setSynced(on, withNotice) {
-      synced = on;
-      heroCal.classList.toggle("synced", on);
-      if (on && withNotice) {
-        heroCal.classList.add("flash");
-        notice.classList.add("show");
-        timers.push(setTimeout(function () { heroCal.classList.remove("flash"); }, 1100));
-        timers.push(setTimeout(function () { notice.classList.remove("show"); }, 2300));
-      } else {
-        heroCal.classList.remove("flash");
-        notice.classList.remove("show");
-      }
-      if (currentDay === "15") scrollToDay("15", false);
+    function resetSheet() {
+      heroCal.classList.remove("sheet-open", "sheet-parsed", "sheet-expanded");
+      fab.classList.remove("pressed");
+      cardHead.classList.remove("pressed");
+      saveBtn.classList.remove("ready", "pressed");
+      placeholder.style.display = "";
+      typedEl.textContent = "";
+      caretEl.classList.remove("off");
+      cardTitle.textContent = "Your event";
+      sumTime.textContent = "2:00 PM – 3:00 PM";
+      startChip.classList.remove("active");
+      startVal.textContent = "3:00 PM";
+      endVal.textContent = "4:00 PM";
+      junoRow.classList.remove("checked", "tapped");
+      theoRow.classList.remove("checked", "tapped");
     }
 
-    // Position cleanly on Saturday Nov 14 immediately on first paint (zero jump)
+    function runFlow(firstRun) {
+      if (still || userPinned) return;
+      clearTimers();
+      resetSheet();
+      synced = false;
+      heroCal.classList.remove("synced", "flash");
+      selectDay("14", firstRun);
+
+      var t = firstRun ? 1350 : 1200;
+
+      // 1. Tap the + button
+      schedule(t, function () {
+        fab.classList.add("pressed");
+        pulseTap(fab);
+      });
+      schedule(t + 160, function () {
+        fab.classList.remove("pressed");
+      });
+
+      // 2. Open Add Event sheet
+      t += 260;
+      schedule(t, function () {
+        heroCal.classList.add("sheet-open");
+      });
+
+      // 3. Type natural-language plan
+      t += 520;
+      var charDelay = 38;
+      for (var i = 1; i <= sentence.length; i++) {
+        (function (len, at) {
+          schedule(at, function () {
+            if (len === 1) {
+              placeholder.style.display = "none";
+              saveBtn.classList.add("ready");
+            }
+            typedEl.textContent = sentence.slice(0, len);
+          });
+        })(i, t + (i - 1) * charDelay);
+      }
+
+      // 3b. Natural-language parser updates preview card
+      t += sentence.length * charDelay + 280;
+      schedule(t, function () {
+        cardTitle.textContent = "Ice cream walk";
+        sumTime.textContent = "3:00 PM – 4:00 PM";
+        heroCal.classList.add("sheet-parsed");
+      });
+
+      // 4. Tap plan card header to expand event details
+      t += 950;
+      schedule(t, function () {
+        caretEl.classList.add("off");
+        cardHead.classList.add("pressed");
+        pulseTap(cardHead);
+      });
+      schedule(t + 150, function () {
+        cardHead.classList.remove("pressed");
+        heroCal.classList.add("sheet-expanded");
+      });
+
+      // 5a. Adjust start time (3:00 PM -> 3:30 PM, end -> 4:30 PM)
+      t += 1050;
+      schedule(t, function () {
+        pulseTap(startChip);
+        startChip.classList.add("active");
+        startVal.textContent = "3:30 PM";
+        endVal.textContent = "4:30 PM";
+      });
+      schedule(t + 560, function () {
+        startChip.classList.remove("active");
+      });
+
+      // 5b. Adjust attendees (add Juno & Theo)
+      t += 920;
+      schedule(t, function () {
+        junoRow.classList.add("tapped", "checked");
+      });
+      schedule(t + 260, function () {
+        junoRow.classList.remove("tapped");
+        theoRow.classList.add("tapped", "checked");
+      });
+      schedule(t + 520, function () {
+        theoRow.classList.remove("tapped");
+      });
+
+      // 6. Tap "Add event" & dismiss sheet back to original calendar
+      t += 860;
+      schedule(t, function () {
+        saveBtn.classList.add("pressed");
+        pulseTap(saveBtn);
+      });
+      schedule(t + 180, function () {
+        saveBtn.classList.remove("pressed");
+        heroCal.classList.remove("sheet-open");
+      });
+
+      // 7. New event lands on Saturday Nov 14
+      t += 460;
+      schedule(t, function () {
+        synced = true;
+        heroCal.classList.add("synced", "flash");
+      });
+      schedule(t + 1250, function () {
+        heroCal.classList.remove("flash");
+      });
+
+      // Calm hold on updated calendar, then loop cleanly
+      schedule(t + 4000, function () {
+        runFlow(false);
+      });
+    }
+
+    // Position cleanly on Saturday Nov 14 on first paint
     selectDay("14", true);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { scrollToDay(currentDay, true); });
     }
     window.addEventListener("resize", function () { scrollToDay(currentDay, true); });
 
-    function runCycle(firstRun) {
-      if (still || paused || userPinned) return;
-      clearTimers();
-      var startDelay = firstRun ? 1900 : 1200;
-      timers.push(setTimeout(function () {
-        if (paused || userPinned) return;
-        selectDay("14", false);
-        setSynced(true, true);
-      }, startDelay));
-      timers.push(setTimeout(function () {
-        if (paused || userPinned) return;
-        selectDay("15", false);
-      }, startDelay + 3400));
-      timers.push(setTimeout(function () {
-        if (paused || userPinned) return;
-        selectDay("13", false);
-      }, startDelay + 6800));
-      timers.push(setTimeout(function () {
-        if (paused || userPinned) return;
-        // Reset synced state cleanly while scrolled away on Friday before gliding back to Saturday
-        setSynced(false, false);
-        selectDay("14", false);
-      }, startDelay + 10000));
-      timers.push(setTimeout(function () {
-        runCycle(false);
-      }, startDelay + 11400));
-    }
-
     if (!still) {
-      runCycle(true);
-      heroCal.addEventListener("pointerenter", function (e) {
-        if (e.pointerType !== "mouse") return;
-        paused = true;
-        clearTimers();
-        notice.classList.remove("show");
-      });
-      heroCal.addEventListener("pointerleave", function (e) {
-        if (e.pointerType !== "mouse") return;
-        paused = false;
-        userPinned = false;
-        runCycle(false);
-      });
+      runFlow(true);
     }
 
+    // Clicking + replays the add-event flow immediately
+    fab.addEventListener("click", function () {
+      if (still) return;
+      userPinned = false;
+      runFlow(false);
+    });
+
+    // Clicking a day in the week strip explores days directly on the calendar
     dayButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         userPinned = true;
         clearTimers();
-        notice.classList.remove("show");
+        resetSheet();
         selectDay(btn.dataset.day, still);
       });
     });
