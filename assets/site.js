@@ -52,7 +52,7 @@
     var theoRow = heroCal.querySelector('.hs-member[data-m="theo"]');
     var saveBtn = heroCal.querySelector(".hs-save");
 
-    var sentence = "Ice cream walk at 3pm at Bang Bang";
+    var sentence = "Mini golf at 3pm at Sunset Greens";
     var currentDay = "14";
     var synced = false;
     var userPinned = false;
@@ -181,7 +181,7 @@
       // 3b. Natural-language parser updates preview card
       t += sentence.length * charDelay + 280;
       schedule(t, function () {
-        cardTitle.textContent = "Ice cream walk";
+        cardTitle.textContent = "Mini golf";
         sumTime.textContent = "3:00 PM – 4:00 PM";
         heroCal.classList.add("sheet-parsed");
       });
