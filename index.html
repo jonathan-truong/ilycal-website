@@ -28,6 +28,7 @@
 <link rel="preload" href="/assets/fonts/HedvigLettersSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/common.css">
+<script defer src="assets/site.js?v=2"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,7 +123,7 @@
 :root {
   /* The app's own paper & content-accent palette (native/Resources/Assets.xcassets) */
   --paper: #FAFAF8; --raised: #F3F3F1; --surface: #EDEDEA; --line: #E1E1DD;
-  --ink: #191919; --body: #3b3b39; --secondary: #72726E; --coral: #BA4C3E; --heart: #F0442D;
+  --ink: #191919; --body: #3b3b39; --secondary: #646460; --coral: #BA4C3E; --heart: #F0442D;
   --gold: #B58A12; --blue: #2E8EB8; --green: #4D9578; --rose: #C16C83; --violet: #805DCA;
   --nora: #3B7FC4; --sam: #C55058; --juno: #805DCA; --theo: #38906C;
   --serif: "Hedvig Letters Serif", "Iowan Old Style", Georgia, serif;
@@ -285,10 +286,10 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: 4.2cqw;
 }
 .hc-day[data-day] { cursor: pointer; }
-.hc-day b { font-size: 5.8cqw; font-weight: 600; line-height: 1.1; color: rgba(114, 114, 110, .72); transition: color 200ms ease; }
+.hc-day b { font-size: 5.8cqw; font-weight: 600; line-height: 1.1; color: var(--secondary); transition: color 200ms ease; }
 .hc-day span { font-size: 2.5cqw; font-weight: 600; letter-spacing: .04em; color: var(--secondary); margin-top: .8cqw; transition: color 200ms ease; }
-.hc-day[aria-selected="true"] b { color: var(--ink); }
-.hc-day[aria-selected="true"] span { color: var(--coral); }
+.hc-day[aria-pressed="true"] b { color: var(--ink); }
+.hc-day[aria-pressed="true"] span { color: var(--coral); }
 .hc-day.today::before {
   content: "";
   position: absolute;
@@ -479,7 +480,7 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--ink);
   word-break: break-word;
 }
-.hs-placeholder { color: rgba(114, 114, 110, .55); }
+.hs-placeholder { color: var(--secondary); }
 .hs-caret {
   display: inline-block;
   width: .65cqw;
@@ -868,14 +869,13 @@ p { margin: 0; text-wrap: pretty; }
 footer { padding: 28px 0 44px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: .9rem; color: var(--secondary); }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
-/* Motion. Everything is visible without JavaScript; .js is set before first paint. */
+/* Motion. Keep hero text visible from first paint, even while the demo loads. */
 .heartgrid i { transition: scale .46s var(--ease-out), opacity .32s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
 .js .heartgrid:not(.in) i { scale: .86; opacity: 0; }
 .heartgrid i.today { animation: today 2.4s 1.8s ease-in-out infinite; }
 @keyframes today { 50% { box-shadow: inset 0 0 0 3px var(--heart), 0 0 0 7px rgba(240, 68, 45, .16); } }
-.js .hero h1, .js .hero .eyebrow, .js .hero .lede, .js .hero .stores, .js .hero .platforms, .js .hero .fine { animation: rise .75s var(--ease-out) both; }
-.js .hero h1 { animation-delay: .06s; } .js .hero .lede { animation-delay: .14s; } .js .hero .stores { animation-delay: .22s; } .js .hero .platforms { animation-delay: .28s; } .js .hero .fine { animation-delay: .32s; }
-@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.hero .stores, .hero .platforms { animation: rise .45s var(--ease-out) both; }
+@keyframes rise { from { translate: 0 10px; } }
 .js .reveal { opacity: 0; translate: 0 34px; transition: opacity .8s ease, translate .9s var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
 .js .reveal.in { opacity: 1; translate: 0 0; }
 .js .date b { display: inline-block; transition: scale .6s cubic-bezier(.3, 1.7, .5, 1) .15s; }
@@ -912,6 +912,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hc-fab { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal, .js .close:not(.in) .app-icon, .js .heartgrid:not(.in) i, .js .reveal:not(.in) .date b, .js .levels:not(.in) .block { opacity: 1; translate: none; scale: none; }
   .row { width: auto; flex-wrap: wrap; padding: 0 var(--gutter); } .row [aria-hidden] { display: none; }
@@ -921,7 +922,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .questions a { color: var(--coral); text-decoration: underline; }
 .questions summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
 </style>
-<script src="assets/enable-js.js"></script>
 </head>
 <body>
 
@@ -984,15 +984,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
                 <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
               </div>
 
-              <div class="hc-strip" role="tablist" aria-label="Week of November 9">
+              <div class="hc-strip" role="group" aria-label="Week of November 9">
                 <div class="hc-pill" aria-hidden="true"></div>
                 <span class="hc-day" aria-hidden="true"><b>9</b><span>MON</span></span>
                 <span class="hc-day" aria-hidden="true"><b>10</b><span>TUE</span></span>
                 <span class="hc-day" aria-hidden="true"><b>11</b><span>WED</span></span>
                 <span class="hc-day" aria-hidden="true"><b>12</b><span>THU</span></span>
-                <button type="button" class="hc-day" role="tab" data-day="13" data-col="4" aria-selected="false" aria-label="Friday November 13"><b>13</b><span>FRI</span></button>
-                <button type="button" class="hc-day today" role="tab" data-day="14" data-col="5" aria-selected="true" aria-label="Saturday November 14, today"><b>14</b><span>SAT</span></button>
-                <button type="button" class="hc-day" role="tab" data-day="15" data-col="6" aria-selected="false" aria-label="Sunday November 15"><b>15</b><span>SUN</span></button>
+                <button type="button" class="hc-day" data-day="13" data-col="4" aria-pressed="false" aria-description="November 13"><b>13</b> <span>FRI</span></button>
+                <button type="button" class="hc-day today" data-day="14" data-col="5" aria-pressed="true" aria-description="November 14, today"><b>14</b> <span>SAT</span></button>
+                <button type="button" class="hc-day" data-day="15" data-col="6" aria-pressed="false" aria-description="November 15"><b>15</b> <span>SUN</span></button>
               </div>
 
               <div class="hc-body">
@@ -1082,8 +1082,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
                 <div class="hc-fade" aria-hidden="true"></div>
               </div>
 
-              <div class="hc-nav" aria-hidden="true">
-                <div class="hc-capsule">
+              <div class="hc-nav">
+                <div class="hc-capsule" aria-hidden="true">
                   <span class="hc-tab on"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm60-80v56a12,12,0,0,1-24,0V143.32a12,12,0,0,1-9.37-22l16-8A12,12,0,0,1,112,124Zm61.49,33.88L163.9,168H168a12,12,0,0,1,0,24H136a12,12,0,0,1-8.71-20.25L155.45,142a4,4,0,0,0,.55-2,4,4,0,0,0-7.47-2,12,12,0,0,1-20.78-12A28,28,0,0,1,180,140a27.77,27.77,0,0,1-5.64,16.86A10.63,10.63,0,0,1,173.49,157.88Z"/></svg><span>Calendar</span></span>
                   <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/></svg><span>Together</span></span>
                   <span class="hc-tab"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></svg><span>Lists</span></span>
@@ -1468,6 +1468,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   </footer>
 </div>
 
-<script src="assets/site.js"></script>
 </body>
 </html>

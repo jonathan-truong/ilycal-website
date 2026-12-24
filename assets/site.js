@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.classList.add("js");
   // The ilyCal heart, drawn in calendar squares like the app icon. Squares pop in from the centre out.
   var rows = [".XX...XX.", "XXXX.XXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."];
   document.querySelectorAll(".heartgrid").forEach(function (grid) {
@@ -105,7 +106,7 @@
       currentDay = String(day);
       dayButtons.forEach(function (btn) {
         var on = btn.dataset.day === currentDay;
-        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
         if (on) {
           var col = Number(btn.dataset.col || 5);
           if (instant) {
