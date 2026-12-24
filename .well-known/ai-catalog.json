@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:ilycal.com:sitemap",
+      "displayName": "ilyCal public website sitemap",
+      "description": "Find ilyCal product information, setup guides, calendar comparisons, support and privacy documentation.",
+      "representativeQueries": [
+        "Where is the ilyCal guide to sharing a calendar between iPhone and Android?",
+        "Where can I find ilyCal support and privacy information?",
+        "Which pages compare ilyCal with Cozi and TimeTree?"
+      ],
+      "type": "application/xml",
+      "url": "https://ilycal.com/sitemap.xml"
+    }
+  ]
+}
