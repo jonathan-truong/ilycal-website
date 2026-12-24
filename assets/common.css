@@ -1,0 +1,62 @@
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Regular.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Medium.woff2); font-weight: 500; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree-MediumItalic.woff2); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree-SemiBold.woff2); font-weight: 600; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Bold.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Hedvig Letters Serif"; src: url(fonts/HedvigLettersSerif.woff2); font-weight: 400; font-display: swap; }
+
+.faq {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+.faq details {
+  border-radius: 20px;
+  background: var(--raised);
+  padding: 18px 22px;
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  color: var(--secondary);
+  transition: transform .2s ease;
+}
+.faq details[open] summary::after {
+  content: "−";
+  color: var(--coral);
+}
+.faq details p {
+  margin-top: 12px;
+  font-size: .97rem;
+}
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.store { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 24px 8px 20px; border-radius: 18px; background: var(--ink); color: var(--paper); text-decoration: none; transition: transform .18s ease, background .18s ease; }
+.store:hover { transform: translateY(-2px); background: #000; }
+.store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
+.store small { display: block; font-size: .72rem; opacity: .75; line-height: 1.1; }
+.store b { display: block; font-size: 1.12rem; font-weight: 600; line-height: 1.2; }
+footer nav { width: 100%; }
+footer a { text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 400px) {
+  .store { flex: 1 1 100%; justify-content: center; }
+}

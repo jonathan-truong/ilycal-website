@@ -2,7 +2,7 @@
 
 ## App screenshots
 
-`agenda-week.png`, `week-board.png`, `month.png`, `day-sheet.png`, `detail.png` and `smart-entry.webp` are
+`agenda-week.webp`, `week-board.webp`, `month.webp`, `day-sheet.webp`, `detail.webp` and `smart-entry.webp` are
 unedited iPhone 18 Pro simulator captures of a Debug build of ilyCal (November 14, 2026), downscaled to
 644 × 1400. The calendar shown is a fictional household, “The Lindens” (Nora, Sam, Juno, Theo), loaded
 through Settings → Calendar → Import calendar data and kept on the device with no account signed in.
@@ -25,9 +25,9 @@ square. They appear only inside the screenshots, as the fictional family’s pro
 bundled with the app (`native/Resources/Fonts/`), both under the SIL Open Font License; the licence texts
 sit beside the font files.
 
-`view-agenda.png` and `view-day.png` are further captures from the same build and calendar, used by the
+`view-agenda.webp` and `view-day.webp` are further captures from the same build and calendar, used by the
 Agenda / Day / Week / Month switcher. Calendar toolbar and bottom navigation chrome across the calendar
 captures were updated to reflect the Calendar toolbar (Activity, Calendar view, Search) and Lists tab.
-`lists.png` and `list-detail.png` showcase the unified Lists view and shared checklist editor.
-`tablet-calendar.png`, `foldable-together.png`, and `watch-agenda.png` showcase the actual tablet two-pane calendar, unfolded Together hub (using the app’s bundled sample Moments photos), and Apple Watch 7-day agenda.
-`avatars-ns.png`, `avatars-js.png`, `avatars-all.png`, and `avatars-sjt.png` are cropped attendee avatar clusters from `agenda-week.png` used in the live hero calendar preview.
+`lists.webp` and `list-detail.webp` showcase the unified Lists view and shared checklist editor.
+`tablet-calendar.webp`, `foldable-together.webp`, and `watch-agenda.webp` showcase the actual tablet two-pane calendar, unfolded Together hub (using the app’s bundled sample Moments photos), and Apple Watch 7-day agenda.
+`avatars-ns.webp`, `avatars-js.webp`, `avatars-all.webp`, and `avatars-sjt.webp` are cropped attendee avatar clusters from `agenda-week.webp` used in the live hero calendar preview.

@@ -1,0 +1,35 @@
+# ilyCal
+
+> ilyCal is a shared calendar and lists app for families and couples.
+
+## Key facts
+
+- Live sync across iPhone, iPad, Android phones, tablets and foldables. Apple Watch and Wear OS show seven days of plans, read-only.
+- Free forever without an account for personal calendars and checklists, natural-language entry, Agenda, Day, Week and Month views, device calendars, widgets and the watch app. Optional encrypted backup requires an account.
+- New shared calendars get a 14-day free trial. Plus costs US$4.99/month or US$39.99/year with local store pricing. One person pays for the household. Everyone invited joins and edits free. Existing plans stay readable after coverage ends.
+- Set each connected calendar to Only me (private), Busy (time blocks without titles, places or notes) or Details (titles and places, optional notes).
+- Share checklists with photos, sync private lists, find time together, catch clashes, undo changes in Activity and post 24-hour Photo Moments.
+- No ads or cross-app tracking SDKs. ilyCal never sells calendar or photo content.
+- Shared calendars are encrypted in transit and at rest. Servers read them only to sync. Optional account backups are encrypted on the device before upload and unlock only with the recovery key.
+
+## Get ilyCal
+
+- [Homepage](https://ilycal.com/)
+- [App Store](https://apps.apple.com/app/id6837048738)
+- [Google Play](https://play.google.com/store/apps/details?id=com.ilycal.android)
+
+## Guides
+
+- [Share between iPhone and Android](https://ilycal.com/iphone-and-android/)
+- [For couples](https://ilycal.com/for-couples/)
+- [For families](https://ilycal.com/for-families/)
+
+## Comparisons
+
+- [ilyCal vs TimeTree](https://ilycal.com/compare/timetree/)
+- [ilyCal vs Cozi](https://ilycal.com/compare/cozi/)
+
+## Help
+
+- [Support and FAQ](https://ilycal.com/support/): support@ilycal.com
+- [Privacy policy](https://ilycal.com/privacy/)
