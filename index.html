@@ -84,13 +84,13 @@
       "featureList": [
         "Live shared calendars",
         "Shared checklists and synced private lists with photos",
-        "Only me, Busy or Details per connected calendar",
+        "Not shared, Busy only, or Event details per connected calendar",
         "Natural-language event entry",
         "Find a time together",
         "Clash warnings",
         "Activity history and one-tap Undo",
         "24-hour Photo Moments",
-        "Optional device-encrypted backups"
+        "Device-encrypted account backups"
       ],
       "offers": [
         {
@@ -98,21 +98,21 @@
           "name": "Personal",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "Free forever without an account."
+          "description": "Free forever with a free ilyCal account."
         },
         {
           "@type": "Offer",
           "name": "ilyCal Plus monthly",
           "price": "4.99",
           "priceCurrency": "USD",
-          "description": "Monthly subscription. New shared calendars get a 14-day free trial. One person pays for the household and invitees join and edit free."
+          "description": "Monthly subscription. Each organizer gets one 14-day free trial starting when someone first joins. One person pays and everyone invited joins and edits free."
         },
         {
           "@type": "Offer",
           "name": "ilyCal Plus annual",
           "price": "39.99",
           "priceCurrency": "USD",
-          "description": "Annual subscription. New shared calendars get a 14-day free trial. One person pays for the household and invitees join and edit free."
+          "description": "Annual subscription. Each organizer gets one 14-day free trial starting when someone first joins. One person pays and everyone invited joins and edits free."
         }
       ]
     }
@@ -1343,14 +1343,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
     <h2>Share the plans. Keep the rest.</h2>
     <p class="intro">Bring in your Google or Apple calendars from your device — including work. You decide what your household sees, calendar by calendar.</p>
     <ul class="levels reveal">
-      <li><i class="block none" style="--i:0"></i><b>Only me</b><span>Completely private. Visible only to you.</span></li>
-      <li><i class="block busy" style="--i:1"></i><b>Busy</b><span>Shows when you’re booked — never the meeting title, place, or notes.</span></li>
-      <li><i class="block full" style="--i:2"></i><b>Details</b><span>Shares titles and places. Notes stay hidden unless you turn them on.</span></li>
+      <li><i class="block none" style="--i:0"></i><b>Not shared</b><span>Completely private. Visible only to you.</span></li>
+      <li><i class="block busy" style="--i:1"></i><b>Busy only</b><span>Shows when you’re booked — never the meeting title, place, or notes.</span></li>
+      <li><i class="block full" style="--i:2"></i><b>Event details</b><span>Shares titles and places. Notes stay hidden unless you turn them on.</span></li>
     </ul>
     <div class="plain">
       <p><strong>No ads, no tracking.</strong>Zero ad SDKs or cross-app trackers. We never sell your plans or photos.</p>
       <p><strong>Honest about sync.</strong>Encrypted in transit and at rest. Our servers process shared plans only to sync them — never to profile you.</p>
-      <p><strong>Your key, your backup.</strong>Optional backups are encrypted on your device before upload. Even we can’t read them.</p>
+      <p><strong>Your key, your backup.</strong>New calendars back up automatically, encrypted on your device before upload. You can turn backup off anytime in Settings.</p>
     </div>
     <a class="more" href="privacy/">Read the privacy policy</a>
   </section>
@@ -1370,14 +1370,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             <h3>Personal calendar</h3>
           </div>
         </div>
-        <p class="tier-desc">Run your own week — no account, no trial, no catch.</p>
+        <p class="tier-desc">Run your own week with a free ilyCal account — no trial, no catch.</p>
         <ul>
           <li>Agenda, Day, Week, and Month views</li>
           <li>Natural-language event entry</li>
           <li>Personal checklists on your device</li>
           <li>Connected device calendars</li>
           <li>Home Screen widgets, Apple Watch &amp; Wear OS</li>
-          <li>Optional encrypted backup</li>
+          <li>Encrypted account backup</li>
         </ul>
         <p class="tier-foot">Free forever.</p>
       </article>
@@ -1390,16 +1390,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
             <h3>Shared calendar for everyone</h3>
           </div>
         </div>
-        <p class="tier-desc"><strong>US$4.99/month</strong> or <strong>US$39.99/year</strong> (US$3.33/mo — save 33%) after a 14-day free trial for new shared calendars. Only one person pays — everyone you invite joins and edits free.</p>
+        <p class="tier-desc"><strong>US$4.99/month</strong> or <strong>US$39.99/year</strong> (US$3.33/mo — save 33%). Each organizer gets one 14-day free trial starting when someone first joins — after that, only one person pays and everyone you invite joins and edits free.</p>
         <ul>
           <li>Live sync across iPhone, iPad, and Android</li>
           <li>Shared checklists &amp; synced private lists</li>
           <li>Everyone you invite joins and edits free</li>
           <li>Find a time, Clash warnings, and Activity</li>
           <li>24-hour Photo Moments on phone and widgets</li>
-          <li>Per-calendar privacy (Only me, Busy, Details)</li>
+          <li>Per-calendar privacy (Not shared, Busy only, Event details)</li>
         </ul>
-        <p class="tier-foot">Invited to a calendar? You never pay — just join free. Local prices appear in the App Store and Google Play. If your trial or subscription ends, your shared calendar stays readable and you keep every plan.</p>
+        <p class="tier-foot">Invited to a calendar? You never pay — just join free. Local prices appear in the App Store and Google Play. If your trial or subscription ends, your shared calendar and shared lists stay readable, and private lists keep working locally on your device.</p>
       </article>
     </div>
   </section>
@@ -1413,15 +1413,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       </details>
       <details>
         <summary>Do I have to leave Google Calendar or Apple Calendar?</summary>
-        <p>No. Connect your existing calendars through your device so everything shows in one view, with Only me, Busy, or Details privacy per calendar.</p>
+        <p>No. Connect your existing calendars through your device so everything shows in one view, with Not shared, Busy only, or Event details privacy per calendar.</p>
       </details>
       <details>
         <summary>Can my partner or family see my work meeting titles?</summary>
-        <p>Only if you choose Details for that calendar, which shares titles and places, with notes optional. Busy shows time blocks without titles, places, or notes. Only me keeps the calendar private.</p>
+        <p>Only if you choose Event details for that calendar, which shares titles and places, with notes optional. Busy only shows time blocks without titles, places, or notes. Not shared keeps the calendar private.</p>
       </details>
       <details>
         <summary>Does everyone in my family or couple need ilyCal Plus?</summary>
-        <p>No. One Plus plan covers everyone you invite, so they join and edit free. After the 14-day free trial for new shared calendars, Plus costs US$4.99/month or US$39.99/year, with local pricing in the App Store and Google Play.</p>
+        <p>No. One Plus plan covers everyone you invite, so they join and edit free. Each organizer gets one 14-day free trial starting when someone first joins (it doesn’t restart for a new calendar). After that, Plus costs US$4.99/month or US$39.99/year, with local pricing in the App Store and Google Play.</p>
       </details>
       <details>
         <summary>My partner invited me — do I need to start a trial or pay?</summary>
@@ -1429,15 +1429,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       </details>
       <details>
         <summary>What happens if the 14-day trial or Plus subscription ends?</summary>
-        <p>Your existing shared calendars stay readable and you keep your plans. To resume shared editing, one person can start or renew Plus.</p>
+        <p>Your existing shared calendar and shared lists stay readable, and private lists keep working locally on your device with cross-device sync paused. To resume shared editing and private list sync, one person can start or renew Plus.</p>
       </details>
       <details>
         <summary>Does ilyCal have ads or sell my calendar data?</summary>
         <p>No. ilyCal has no ads or cross-app tracking SDKs. We never sell calendar or photo content.</p>
       </details>
       <details>
-        <summary>Can I use ilyCal without creating an account?</summary>
-        <p>Yes. Your personal calendar and checklists work without signing in. You only need an account to share a calendar or turn on encrypted account backups.</p>
+        <summary>Do I need an account to use ilyCal?</summary>
+        <p>Yes. Creating an ilyCal account is free, and your personal calendar and checklists stay free forever. You only need Plus to keep editing a shared calendar after your 14-day trial.</p>
       </details>
       <details>
         <summary>How do watches and widgets stay in sync?</summary>
@@ -1445,7 +1445,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       </details>
       <details>
         <summary>How do encrypted account backups work?</summary>
-        <p>Your device encrypts optional backups before upload. To restore one, open Settings → Your account → Backup &amp; restore and enter your recovery key. Only that key unlocks the backup, and ilyCal cannot replace it.</p>
+        <p>New calendars back up automatically, encrypted on your device before upload (you can turn this off in Settings). On iPhone and iPad, a copy of your recovery key is saved in iCloud Keychain; on Android, Google Play services can transfer it to a new Android phone. To restore across platforms or without those services, copy your recovery key from Settings → Your account → Backup &amp; restore — only that key unlocks the backup, and ilyCal cannot recover it.</p>
       </details>
     </div>
     <a href="/support/">More answers and support →</a>
