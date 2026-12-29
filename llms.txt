@@ -1,6 +1,6 @@
 # ilyCal
 
-> ilyCal is a shared calendar and lists app for families and couples.
+> ilyCal — Make time for the people you love. A shared calendar and checklists app for couples and families on iPhone and Android.
 
 ## Key facts
 

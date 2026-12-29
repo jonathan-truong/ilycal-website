@@ -282,10 +282,10 @@
 
   // Agenda / Day / Week / Month: the phone flips to the real capture of that view.
   var notes = {
-    agenda: "What’s next, with a face on every plan.",
-    day: "Hour by hour. Overlaps sit side by side.",
+    agenda: "What’s up next, with a face on every plan.",
+    day: "Hour by hour, with overlaps side by side.",
     week: "Seven days, one screen.",
-    month: "The big picture, with multi-day trips stretched across the days."
+    month: "The big picture — multi-day trips span right across the grid."
   };
   var card = document.querySelector(".switcher .flip-card"), note = document.querySelector(".view-note"), busy = false;
   function show(view) {
