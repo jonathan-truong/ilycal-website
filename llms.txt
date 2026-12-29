@@ -26,8 +26,15 @@
 
 ## Comparisons
 
+- [All comparisons](https://ilycal.com/compare/)
+- [ilyCal vs Skylight](https://ilycal.com/compare/skylight/)
 - [ilyCal vs TimeTree](https://ilycal.com/compare/timetree/)
 - [ilyCal vs Cozi](https://ilycal.com/compare/cozi/)
+- [ilyCal vs Apple Calendar](https://ilycal.com/compare/apple-calendar/)
+- [ilyCal vs Google Calendar](https://ilycal.com/compare/google-calendar/)
+- [ilyCal vs Cupla](https://ilycal.com/compare/cupla/)
+- [ilyCal vs FamilyWall](https://ilycal.com/compare/familywall/)
+- [ilyCal vs Fantastical](https://ilycal.com/compare/fantastical/)
 
 ## Help
 
