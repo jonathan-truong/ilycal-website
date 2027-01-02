@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You’re invited · ilyCal</title>
+<meta name="description" content="Open your invitation to a shared calendar in ilyCal.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="You’re invited to a shared calendar">
+<meta property="og:description" content="Open the invitation in ilyCal, on iPhone or Android.">
+<meta property="og:image" content="https://ilycal.com/assets/img/icon-180.png">
+<link rel="icon" href="/assets/img/icon-180.png">
+<style>
+@font-face { font-family: Figtree; src: url(/assets/fonts/Figtree-Regular.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/assets/fonts/Figtree-SemiBold.woff2); font-weight: 600; font-display: swap; }
+:root { --bg: #FAFAF8; --surface: #EDEDEA; --line: #E1E1DD; --ink: #191919; --secondary: #5E5E5A; --coral: #BA4C3E; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171817; --surface: #2D302B; --line: #3A3D37; --ink: #F1F0E9; --secondary: #AFB1A8; --coral: #F18B7D; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 24px; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+img { display: block; margin: 0 auto 4px; border-radius: 16px; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+p { margin: 0; color: var(--secondary); text-wrap: pretty; }
+.intro { margin-bottom: 12px; }
+.button { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 20px; border-radius: 26px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.button.primary { background: var(--ink); color: var(--bg); }
+.code { margin-top: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.code p { font-size: .875rem; }
+.code strong { font-size: 1.5rem; font-weight: 600; letter-spacing: .04em; user-select: all; -webkit-user-select: all; }
+.code button { min-height: 44px; margin-top: 6px; padding: 0 16px; border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 22px; background: none; color: inherit; font: 600 .9375rem Figtree, system-ui, sans-serif; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/img/app-icon.png" alt="ilyCal" width="72" height="72">
+  <h1>You’re invited to a shared calendar</h1>
+  <p class="intro" id="intro">Ask the person who invited you for their invitation link or code, then enter it in ilyCal.</p>
+  <a class="button primary" id="open" hidden>Open in ilyCal</a>
+  <a class="button" href="https://apps.apple.com/app/id6837048738">Get it for iPhone</a>
+  <a class="button" href="https://play.google.com/store/apps/details?id=com.ilycal.android">Get it for Android</a>
+  <div class="code" id="card" hidden>
+    <p id="label">Invitation code</p>
+    <strong id="code" aria-labelledby="label code"></strong>
+    <button type="button" id="copy">Copy code</button>
+  </div>
+</main>
+<script>
+// The code sits after “#”, so browsers never send it to this website.
+function show() {
+  var code = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[\s\u2010-\u2015-]/g, '');
+  var valid = /^[A-Z0-9]{12}$/.test(code);
+  ['open', 'card'].forEach(function (id) { document.getElementById(id).hidden = !valid; });
+  if (!valid) return;
+  document.getElementById('intro').textContent = 'Open the invitation in ilyCal, or install the app first. Your code works either way.';
+  document.getElementById('open').href = 'ilycal://workspace/join?code=' + code;
+  document.getElementById('code').textContent = code.match(/.{4}/g).join('–');
+}
+try { show(); } catch (error) { /* A damaged link keeps the page without a code. */ }
+addEventListener('hashchange', function () { location.reload(); });
+document.getElementById('copy').addEventListener('click', async function () {
+  var button = this;
+  try {
+    await navigator.clipboard.writeText(document.getElementById('code').textContent);
+    button.textContent = 'Copied';
+  } catch (error) {
+    getSelection().selectAllChildren(document.getElementById('code'));
+    button.textContent = 'Press and hold to copy';
+  }
+  setTimeout(function () { button.textContent = 'Copy code'; }, 2500);
+});
+</script>
+</body>
+</html>

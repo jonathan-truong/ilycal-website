@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P65ZQD5F46.com.tokyomouse.ilycal.ios"],
+        "components": [{ "/": "/join" }, { "/": "/join/" }]
+      }
+    ]
+  }
+}
